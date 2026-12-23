@@ -1,5 +1,9 @@
 # Tomato Live
 
+[Recorded GPS dashboard](https://tomato-live-steel.vercel.app/#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md)
+
+The public preview shows recorded measurements. The evaluator API, worker and interactive simulator run locally. The preview cannot accept evaluator requests.
+
 A dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. Start with [architecture](ARCHITECTURE.md), [deployment and evaluator checks](DEPLOYMENT.md) or the [AI usage log](AI_USAGE.md).
 
 ## Run locally

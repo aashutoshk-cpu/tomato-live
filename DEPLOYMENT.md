@@ -18,3 +18,5 @@ From a clean clone with dependencies installed, run `PUBLIC_API_ORIGIN=https://y
 - Create and replay an order, reject an unpaid transition and forged signature, then sign the exact payment bytes with the configured evaluator key. Advance through READY, offer, acceptance and delivery. Verify a second customer cannot subscribe. Check that the SSE connection delivers multiple updates before it closes.
 - Review GitHub Actions and benchmark evidence separately. Keep real commit dates. The brief asks for commits across five days. Do not represent a single day's pushes as five days of history.
 - Only the participant can attest to understanding the code. Submission locks links.
+
+Run `node scripts/check-live.mjs` with PUBLIC_API_ORIGIN set to the HTTPS evaluator origin and PAYMENT_WEBHOOK_SECRET injected securely. It creates one synthetic order, verifies the payment gate and replay protection, accepts dispatch, checks a moving authenticated stream and finishes delivery. Use a quiet isolated environment to avoid competing riders near the test pickup.

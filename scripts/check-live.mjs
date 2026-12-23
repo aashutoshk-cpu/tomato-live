@@ -51,7 +51,7 @@ const orderBody = {
   dropoff: { lat: 12.886, lng: 77.586 },
 };
 const headers = { "Idempotency-Key": randomUUID() };
-const create = () => request("/api/orders", c, orderBody, 200, headers);
+const create = () => request("/api/orders", c, orderBody, 201, headers);
 const order = await create();
 assert.equal(order.id, (await create()).id);
 const path = "/api/orders/" + order.id;
