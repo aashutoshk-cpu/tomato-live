@@ -66,7 +66,7 @@ header{gap:14px}header>a:last-child{font-weight:650}main{max-width:1150px}
 <p>Tomato Live matches paid orders to nearby riders, reserves capacity and streams location and ETA updates to customers.</p>
 <div class="links">${actions}<a href="${repo}/blob/main/ARCHITECTURE.md">Architecture</a><a href="#soak">Benchmark ↓</a></div></section>
 <p class="caption">Recorded local test · ${api ? "Open the API docs above for live requests." : "API hosting pending. This page shows recorded results only."}</p>
-<section id="soak" class="box" data-source="/report.json" aria-labelledby="soakTitle">
+<section id="soak" class="box" data-source="/report.json?v=${Date.parse(current.updated)}" aria-labelledby="soakTitle">
 <div class="top"><h2 id="soakTitle">30-minute GPS test under CPU contention</h2><small id="soakState"></small></div><div id="soakReport"></div></section>
 </main></body></html>`;
 await writeFile(dir + "/index.html", html);

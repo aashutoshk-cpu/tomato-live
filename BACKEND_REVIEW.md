@@ -2,6 +2,19 @@
 
 **Decision** — The three high-priority issues below have fixes and local regression tests. Keep the fleet gateway isolated pending independent-host measurements, service credential management and a disaster recovery policy for lost Redis state.
 
+## Simulator comparison · 23 December 2026
+
+[Dashboard](https://tomato-live-steel.vercel.app/#soak) · [Raw comparison](data/soak.json) · [CI including moving streams](https://github.com/aashutoshk-cpu/tomato-live/actions/runs/51293788715)
+
+Two local 30-minute runs used five competing CPU workers, 10,000 moving riders and synchronized five-second batches. Each run measured 3,600,000 individual fixes from scheduled time to acknowledgement. The fleet gateway batches multiple fixes per HTTP request. Google Maps was disabled.
+
+| Simulators | Host CPU | GPS p95 | GPS p99 | Waves below 100 ms at p95 / p99 | Minutes below 100 ms at p95 / p99 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Running | 84.7% | 222.36 ms | 615.51 ms | 269 / 265 of 360 | 18 / 14 of 30 |
+| Closed | 72.1% | 73.38 ms | 105.74 ms | 346 / 346 of 360 | 27 / 23 of 30 |
+
+The rerun completed 300 deliveries with zero stream errors, GPS retries or Redis failures. Redis p99 was 32.41 ms. All 14 slow waves coincided with at least 70% host CPU, including eight at 90% or higher. Different background activity limits causal attribution. Neither percentile stayed below 100 ms throughout.
+
 ## Scheduled GPS p99 · 23 December 2026
 
 | Riders | Previous p99 | New p95 | New p99 | Worst wave p99 | Accepted |
