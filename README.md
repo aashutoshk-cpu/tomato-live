@@ -1,10 +1,12 @@
 # Tomato Live
 
-[Recorded GPS dashboard](https://tomato-live-steel.vercel.app/#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md)
+[Interactive Bengaluru dashboard](https://tomato-live-steel.vercel.app) · [Customer tracking](https://tomato-live-steel.vercel.app/#customer) · [GPS benchmarks](https://tomato-live-steel.vercel.app/benchmark#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md)
 
 **[Live evaluator API](https://tomato-live-steel.vercel.app/docs)** · [Health](https://tomato-live-steel.vercel.app/health) · [OpenAPI JSON](https://tomato-live-steel.vercel.app/docs/json)
 
-Use `https://tomato-live-steel.vercel.app` as the base URL. Vercel forwards API requests to Railway. The API and dispatch worker share one app instance with private connections to PostgreSQL and Redis. Use synthetic data only. The public benchmark is recorded. Interactive load generation and the city demo stay local.
+Use `https://tomato-live-steel.vercel.app` as the base URL. Vercel forwards API requests to Railway. The API and dispatch worker share one app instance with private connections to PostgreSQL and Redis. Use synthetic data only. The public dashboard runs a simulated fleet in the browser. Select **Customer view** for an active route or search by order number. Choose 1×, 6× or 15× to change the pace. ETA is in simulated minutes. The public benchmark is recorded. Load generation stays local.
+
+The build computes 300 routes from the [Bengaluru street graph](data/README.md). Each rider repeats a three-order loop. The simulation and intent classifier run in the browser and never write to evaluator data. Order IDs are demo slots reused across loops. The local demo remains connected to Redis, Postgres and authenticated event streams. To exercise the actual hosted backend, use the API docs above.
 
 A dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. Start with [architecture](ARCHITECTURE.md), [deployment and evaluator checks](DEPLOYMENT.md) or the [AI usage log](AI_USAGE.md).
 

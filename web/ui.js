@@ -1,15 +1,25 @@
 import { provider } from "./maps.js";
-const googleMaps = await provider().catch(() => {
-  document.querySelector("#live").textContent = "Google Maps failed to load";
-  throw Error("Check the Google Maps browser key and restrictions");
-});
+const hosted = document.documentElement.hasAttribute("data-fleet");
+if (hosted && location.hash === "#soak") location.replace("/benchmark#soak");
+const demo = hosted ? await import("./city.js") : null;
+let fleet;
+const googleMaps = hosted
+  ? null
+  : await provider().catch(() => {
+      document.querySelector("#live").textContent =
+        "Google Maps failed to load";
+      throw Error("Check the Google Maps browser key and restrictions");
+    });
 const L = googleMaps || window.L;
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
+const icons = new Map();
 const icon = (name) => {
+  if (icons.has(name)) return icons.get(name);
   const svg = lucide.createElement(lucide.icons[name]);
   svg.classList.add("lucide");
-  return svg.outerHTML;
+  icons.set(name, svg.outerHTML);
+  return icons.get(name);
 };
 lucide.createIcons();
 const shops = [
@@ -84,12 +94,14 @@ function makeMap(id) {
     minZoom: 10,
     maxZoom: 18,
   }).setView(center, 13);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     subdomains: "abcd",
     maxZoom: 19,
   }).addTo(m);
+  if (hosted)
+    tiles.once("tileerror", () => demo.drawFallback(m, L).catch(() => {}));
   m.attributionControl.setPrefix(false);
   new ResizeObserver(() => m.invalidateSize()).observe($("#" + id));
   return m;
@@ -203,7 +215,8 @@ function landmark(home = false) {
  ${home ? '<path fill="white" d="M7 20L20 9L33 20H30V30H23V22H17V30H10V20Z"/>' : '<path fill="#fff" d="M10 11H30L33 18V20Q30 24 27 20Q23 24 20 20Q16 24 13 20Q10 24 7 20V18Z"/><path fill="#ffc574" d="M14 11H18L17 19H12ZM22 11H26L28 19H23Z"/><path fill="white" d="M10 23H13V27H22V23H26V30H10ZM28 23H30V30H28Z"/>'}
  </svg>`;
 }
-const pin = (i, angle) => markerIcon(scooter(palette[i], angle), 30);
+const pin = (i, angle) =>
+  markerIcon(scooter(palette[i], angle), hosted ? 24 : 30);
 const shopIcon = markerIcon(landmark(), 28);
 const xy = (p) => [p.lat, p.lng];
 const marks = new Map();
@@ -215,9 +228,11 @@ function slide(m, p) {
   const a = m.getLatLng(),
     start = performance.now();
   // Keep unfinished turns when the next GPS fix arrives early.
-  const duration = p.customer
-    ? Math.min(5000, Math.max(1000, (p.seen - previous || 4000) + 250))
-    : 3800;
+  const duration = hosted
+    ? 2020
+    : p.customer
+      ? Math.min(5000, Math.max(1000, (p.seen - previous || 4000) + 250))
+      : 3800;
   const nodes = [
     [a.lat, a.lng],
     ...(m.pending || []),
@@ -225,7 +240,12 @@ function slide(m, p) {
     [p.lat, p.lng],
   ];
   const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if (!previous || reduced || (p.customer && p.seen - previous > 9000)) {
+  if (
+    !previous ||
+    reduced ||
+    (hosted && p.seen - previous > 5000) ||
+    (p.customer && p.seen - previous > 9000)
+  ) {
     m.pending = [];
     m.setLatLng([p.lat, p.lng]);
     return;
@@ -249,7 +269,7 @@ function slide(m, p) {
     m.setLatLng(
       nodes[i].map((v, j) => nodes[i - 1][j] + (v - nodes[i - 1][j]) * ratio),
     );
-    if (p.customer) m.pending = f < 1 ? nodes.slice(i) : [];
+    if (p.customer || hosted) m.pending = f < 1 ? nodes.slice(i) : [];
     if (f < 1) m.frame = requestAnimationFrame(step);
   }
   m.frame = requestAnimationFrame(step);
@@ -288,6 +308,7 @@ function paint() {
       marks.set(key, m);
     }
     m.action = action;
+    m.getElement?.()?.setAttribute("aria-label", title);
     if (i < 3) {
       const style = i + "-" + p.heading;
       if (style !== m.style) {
@@ -349,7 +370,8 @@ $("#all").onclick = () => (location.hash = "orders");
 $$("nav button[data-page]").forEach(
   (b) => (b.onclick = () => (location.hash = b.dataset.page)),
 );
-$("#load-mode").onclick = () => location.assign("/load-test");
+$("#load-mode").onclick = () =>
+  location.assign(hosted ? "/benchmark" : "/load-test");
 const stats = [
   ["Package", "Total orders", "red"],
   ["Bike", "Riders online", "green"],
@@ -438,7 +460,13 @@ function update() {
   $("#coverage").textContent = g + local + " / " + riders.length + " on roads";
   $("#coverage").title =
     g + " Google routes · " + local + " local street routes";
-  $("#street-credit").hidden = !local;
+  $("#street-credit").hidden = hosted || !local;
+  if (hosted) {
+    const counts = {};
+    for (const o of orders) counts[state(o)] = (counts[state(o)] || 0) + 1;
+    for (const el of $$("[data-stage]"))
+      el.textContent = counts[el.dataset.stage] || 0;
+  }
   assigned.clear();
   ridersById.clear();
   riders.forEach((r, i) => {
@@ -546,13 +574,14 @@ let stream,
   latest,
   version = 0;
 function live(text) {
-  $("#live").textContent = text;
+  $("#live").textContent = hosted && text === "Live" ? "Live demo" : text;
   $("#live").classList.toggle("on", text === "Live");
 }
 async function navigate() {
   const v = ++version;
   stream?.abort();
   const [name, id] = location.hash.slice(1).split("/");
+  if (hosted && fleet && page === "track") city = fleet.snapshot();
   page = ["orders", "riders", "track"].includes(name) ? name : "overview";
   if (name === "customer" && preferred()) {
     location.replace("#track/" + preferred().id);
@@ -593,19 +622,21 @@ async function navigate() {
         "";
     $("#route-credit").hidden = true;
     $("#detail").scrollTop = 0;
-    $("#mode").textContent = "Order support";
+    $("#mode").textContent = hosted ? "On-device AI · Demo" : "Order support";
     $("form input").value = "";
     live("Connecting");
     $("#messages").replaceChildren();
     selected = null;
     route.eachLayer((l) => {
-      if (!(l instanceof L.TileLayer)) route.removeLayer(l);
+      if (!l.baseRoad && !(l instanceof L.TileLayer)) route.removeLayer(l);
     });
     vehicle = path = null;
     try {
-      const data = await fetch(
-        "/demo/city?track=" + encodeURIComponent(id),
-      ).then((r) => r.json());
+      const data = hosted
+        ? city
+        : await fetch("/demo/city?track=" + encodeURIComponent(id)).then((r) =>
+            r.json(),
+          );
       if (v !== version) return;
       selected = data.orders.find((o) => o.id === id);
       if (!selected) throw Error();
@@ -660,6 +691,19 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 async function listen(o, signal) {
+  if (hosted) {
+    const tick = () => {
+      if (signal.aborted) return;
+      city = fleet.snapshot();
+      update();
+      latest = city.orders.find((x) => x.id === o.id);
+      live("Live");
+      renderOrder(o, latest);
+      if (latest.status !== "DELIVERED") setTimeout(tick, 2000);
+    };
+    tick();
+    return;
+  }
   try {
     const res = await fetch("/api/orders/" + o.id + "/track", {
       headers: { Authorization: "Bearer " + o.token },
@@ -740,7 +784,7 @@ function renderOrder(o, d) {
     metres > 999
       ? (metres / 1000).toFixed(1) + " km"
       : Math.ceil(metres / 10) * 10 + " m";
-  $("#route-credit").hidden = d.routeSource !== "osm" || finished;
+  $("#route-credit").hidden = hosted || d.routeSource !== "osm" || finished;
   $("#restaurant").textContent = shops[o.shop];
   const phase =
     stage < 0
@@ -772,7 +816,9 @@ function renderOrder(o, d) {
               " IST"
             : "Traffic at dispatch"
           : d.routeSource === "osm"
-            ? "Road estimate"
+            ? hosted
+              ? "Simulated ETA"
+              : "Road estimate"
             : "",
       ]
         .filter(Boolean)
@@ -858,8 +904,8 @@ function renderOrder(o, d) {
   if (!path)
     path = L.polyline(line, {
       color: "#265fe2",
-      weight: 4,
-      dashArray: "7 9",
+      weight: hosted ? 5 : 4,
+      dashArray: hosted ? null : "7 9",
     }).addTo(route);
   else path.setLatLngs(line);
   path.stage = stage;
@@ -881,6 +927,14 @@ async function ask(question) {
     return p;
   };
   msg(question, "mine");
+  if (hosted) {
+    const d = latest || o;
+    msg(
+      demo.support(question, d, d.location ? rname(d.location) : "Your rider"),
+    );
+    $("#mode").textContent = "On-device AI · Demo";
+    return;
+  }
   const response = msg("Checking your order…");
   try {
     const res = await fetch("/api/support/ask", {
@@ -925,14 +979,30 @@ clock();
 setInterval(clock, 1000);
 window.onhashchange = navigate;
 async function refresh() {
+  if (hosted && loaded && document.hidden) {
+    setTimeout(refresh, 1000);
+    return;
+  }
   if (loaded && page === "track") {
-    setTimeout(refresh, 2500);
+    setTimeout(refresh, hosted ? 1000 : 2500);
     return;
   }
   try {
-    const res = await fetch("/demo/city");
-    if (!res.ok) throw Error();
-    city = await res.json();
+    if (hosted) {
+      if (!fleet) {
+        const res = await fetch("/city.json");
+        if (!res.ok) throw Error("Could not load streets");
+        fleet = demo.simulation(await res.json());
+        const speed = $("#pace");
+        fleet.setSpeed(Number(speed.value));
+        speed.onchange = () => fleet.setSpeed(Number(speed.value));
+      }
+      city = fleet.snapshot();
+    } else {
+      const res = await fetch("/demo/city");
+      if (!res.ok) throw Error();
+      city = await res.json();
+    }
     if (!loaded) {
       loaded = true;
       navigate();
@@ -945,6 +1015,6 @@ async function refresh() {
     $("#gateway-state").classList.add("offline");
     live("Reconnecting");
   }
-  setTimeout(refresh, 2500);
+  setTimeout(refresh, hosted ? 2000 : 2500);
 }
 refresh();

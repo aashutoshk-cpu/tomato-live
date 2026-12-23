@@ -20,7 +20,7 @@ Two synthetic smoke orders reached DELIVERED, one through each origin. Both chec
 
 ## Vercel entry point
 
-From a clean clone with dependencies installed, run `PUBLIC_API_ORIGIN=https://your-backend.example node scripts/build-site.mjs` then `npx vercel --cwd site --prod`. The build publishes a static landing page, the most recent completed local report, and rewrites for /api, /health and /docs. Without PUBLIC_API_ORIGIN it produces a clearly marked report-only preview. The public bundle excludes credentials, local simulator controls and city tokens. Submit only a URL that actually serves the API contract.
+From a clean clone with dependencies installed, run `PUBLIC_API_ORIGIN=https://your-backend.example node scripts/build-site.mjs` then `npx vercel --cwd site --prod`. The build publishes a client-side fleet simulation at /, the most recent completed report at /benchmark, and rewrites for /api, /health and /docs. Without PUBLIC_API_ORIGIN only the simulation and report are available. Run `node scripts/check-city.mjs` after building to test the published fleet assets. Use Node 24 or newer. The public bundle excludes credentials, local simulator controls and city tokens. Submit only a URL that actually serves the API contract.
 
 ## Release checks
 

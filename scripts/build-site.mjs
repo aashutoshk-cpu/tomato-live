@@ -1,5 +1,7 @@
 // Static Vercel bundle. Only these public assets cross the deployment boundary.
 import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
+import { stripTypeScriptTypes } from "node:module";
 const dir = "site";
 await mkdir(dir, { recursive: true });
 for (const name of ["style.css", "load.css", "soak.js", "soak-metrics.js"])
@@ -20,13 +22,16 @@ const rewrites = api
 await writeFile(
   dir + "/vercel.json",
   JSON.stringify({
-    rewrites,
+    rewrites: [
+      ...rewrites,
+      { source: "/benchmark", destination: "/benchmark.html" },
+    ],
     headers: [
       {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
     ],
@@ -69,4 +74,48 @@ header{gap:14px}header>a:last-child{font-weight:650}main{max-width:1150px}
 <section id="soak" class="box" data-source="/report.json?v=${Date.parse(current.updated)}" aria-labelledby="soakTitle">
 <div class="top"><h2 id="soakTitle">30-minute GPS test under CPU contention</h2><small id="soakState"></small></div><div id="soakReport"></div></section>
 </main></body></html>`;
-await writeFile(dir + "/index.html", html);
+await writeFile(
+  dir + "/benchmark.html",
+  html.replace(
+    'class="links">',
+    'class="links"><a href="/">← Live dashboard</a>',
+  ),
+);
+await import("./city-routes.mjs");
+await writeFile(
+  dir + "/streets.json",
+  gunzipSync(await readFile("data/blr.json.gz")),
+);
+for (const name of ["ui.js", "maps.js", "city.js", "public.css"])
+  await copyFile("web/" + name, dir + "/" + name);
+for (const name of ["leaflet.js", "leaflet.css"])
+  await copyFile("node_modules/leaflet/dist/" + name, dir + "/" + name);
+await copyFile("node_modules/lucide/dist/umd/lucide.min.js", dir + "/icons.js");
+await writeFile(
+  dir + "/intent.js",
+  stripTypeScriptTypes(await readFile("intent.ts", "utf8")),
+);
+const dashboard = (await readFile("web/index.html", "utf8"))
+  .replace('<html lang="en">', '<html lang="en" data-fleet>')
+  .replace("</head>", '<link rel="stylesheet" href="/public.css"></head>')
+  .replace("Load test</button>", "Benchmarks</button>")
+  .replace(
+    '<span class="avatar" title="Demo administrator">AD</span>',
+    api ? '<a class="docs" href="/docs">API docs ↗</a>' : "",
+  )
+  .replace(
+    "<time></time>",
+    '<time></time><label class="pace">Speed <select id="pace" aria-label="Simulation speed"><option value="1">1×</option><option selected value="6">6×</option><option value="15">15×</option></select></label>',
+  )
+  .replace(
+    '<section id="tracking"',
+    `<footer class="fleet-foot"><div><strong>Dispatch queue</strong>
+<span><b data-stage="ACCEPTED"></b> preparing</span><span><b data-stage="READY"></b> ready</span><span><b data-stage="ASSIGNED"></b> to pickup</span></div>
+<div class="about">Simulated fleet · Street routes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · No live traffic</div>
+<div><a href="${repo}">GitHub ↗</a><a href="${repo}/blob/main/ARCHITECTURE.md">Architecture ↗</a>${api ? '<a href="/docs">API docs ↗</a>' : ""}</div></footer><section id="tracking"`,
+  )
+  .replace(
+    ">Why is it late?</button>",
+    ">Why is it late?</button><button>ETA?</button>",
+  );
+await writeFile(dir + "/index.html", dashboard);

@@ -1,0 +1,168 @@
+#customer {
+  background: #e43325;
+  border-color: #d43322;
+  color: white;
+  box-shadow: 0 2px 4px #93120017;
+}
+#customer:hover {
+  background: #c92a1d;
+}
+.docs,
+.fleet-foot a {
+  font-weight: 600;
+  color: #445167;
+  font-size: 13px;
+}
+.docs:hover,
+.fleet-foot a:hover {
+  color: var(--red);
+}
+.pace {
+  margin-left: 10px;
+  font-size: 12px;
+  gap: 7px;
+}
+#pace {
+  background: #fff;
+  border: 1px solid #dfe3eb;
+  color: #232b3b;
+  font: inherit;
+  font-weight: 650;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fleet-foot,
+.fleet-foot > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.fleet-foot {
+  justify-content: space-between;
+  font-size: 12px;
+  color: #565f6c;
+  margin: 18px 0 0;
+}
+.fleet-foot .about {
+  display: block;
+}
+.fleet-foot strong,
+.fleet-foot b {
+  color: #172032;
+}
+.full .fleet-foot,
+.customer-page .fleet-foot {
+  display: none;
+}
+#questions {
+  flex-wrap: wrap;
+}
+#map .leaflet-tile,
+#route .leaflet-tile {
+  filter: saturate(0.58) contrast(0.88) brightness(1.07);
+}
+#map .leaflet-marker-icon:focus-visible {
+  outline: 2px solid var(--red);
+}
+#map .leaflet-marker-icon:hover .scooter {
+  scale: 1.35;
+}
+#map .leaflet-marker-icon:hover {
+  z-index: 9999 !important;
+}
+#map .leaflet-marker-icon {
+  transition: filter 0.12s;
+}
+#map .leaflet-marker-icon:hover {
+  filter: drop-shadow(0 3px 4px #0003);
+}
+#map .leaflet-control-attribution,
+#route .leaflet-control-attribution {
+  font-size: 11px;
+}
+@media (min-width: 791px) {
+  header {
+    gap: 3.6%;
+  }
+  nav {
+    gap: 20px;
+  }
+  #workspace {
+    height: max(470px, calc(100dvh - 350px));
+  }
+  .heading {
+    height: 78px;
+  }
+  .full #workspace {
+    height: max(475px, calc(100dvh - 175px));
+  }
+}
+@media (max-width: 1080px) {
+  .docs {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  header:has(#load-mode) nav {
+    gap: 3px;
+  }
+  #customer {
+    padding-inline: 8px;
+  }
+  nav button {
+    gap: 4px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+}
+@media (max-width: 790px) {
+  nav {
+    justify-content: space-between;
+  }
+  .pace {
+    margin-left: auto;
+    font-size: 11px;
+  }
+  #pace {
+    padding: 3px;
+  }
+  .fleet-foot > div {
+    gap: 9px;
+  }
+  .fleet-foot strong {
+    width: 100%;
+  }
+  #map .leaflet-marker-icon .scooter {
+    scale: 0.78;
+  }
+  #map .leaflet-marker-icon .landmark {
+    scale: 0.82;
+  }
+  #questions button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 390px) {
+  h1 {
+    font-size: 19px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  header .brand {
+    font-size: 18px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  #customer {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .pace {
+    font-size: 10px;
+  }
+}
