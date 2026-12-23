@@ -15,6 +15,8 @@ if (api && !/^https:\/\/[a-z0-9.-]+$/i.test(api))
   throw Error("Use an HTTPS origin without credentials or a trailing slash");
 const rewrites = api
   ? [
+      // An empty wildcard forwards /orders/ and misses Fastify’s exact route.
+      "api/orders",
       ...[
         "orders",
         "auth",

@@ -25,6 +25,8 @@ jobs:
           check_site() {
             get / && grep -q 'data-fleet' "$RUNNER_TEMP/response" &&
             get /health && jq -e '.ok == true and .unavailable == 0' "$RUNNER_TEMP/response" &&
+            # A missing POST rewrite can hide behind healthy docs. Empty input never creates an order.
+            [[ "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' "$base/api/orders")" == 400 ]] &&
             get /docs/json && jq -e '.paths["/api/orders/{id}/track"].get != null and .paths["/api/orders"].post != null' "$RUNNER_TEMP/response"
           }
           if ! check_site; then
