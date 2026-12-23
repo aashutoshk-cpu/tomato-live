@@ -1,10 +1,10 @@
 # Tomato Live release review · 23 December 2026
 
-The [public repository](https://github.com/aashutoshk-cpu/tomato-live) and [recorded dashboard](https://tomato-live-steel.vercel.app/#soak) are available. The API still requires hosting. The preview alone cannot satisfy the evaluator.
+The [public repository](https://github.com/aashutoshk-cpu/tomato-live) and [recorded dashboard](https://tomato-live-steel.vercel.app/#soak) are available. The [live API](https://tomato-live-steel.vercel.app/docs) passed an authenticated synthetic order through Vercel and a separate direct Railway test, including moving SSE updates.
 
 - [CI run 51292309909](https://github.com/aashutoshk-cpu/tomato-live/actions/runs/51292309909) passed the API tests, shard failure and retry checks, and a two-worker simulation with 100 riders. The last order reached READY at 116.031 seconds. The audit counted 300 unique orders in 125.936 seconds, with 30 peak tracking streams, zero stream errors and maximum rider load two.
 - The bonus implementation now covers compatible shared pickups with ordered drop-offs, surge-aware dispatch and rate limits. See [policy tests](dispatch-policy.test.ts) and [API tests](test.ts). Scoring remains with the evaluator.
-- The Git history began on one day. The requested five-day history, hosted evaluation, public stream behavior and availability through January 31 remain unverified. The participant must review the code and complete the submission personally.
+- The Git history began on one day. The requested five-day history, official evaluator results and availability through January 31 remain unverified. The participant must review the code and complete the submission personally.
 - See [architecture](ARCHITECTURE.md), [AI usage](AI_USAGE.md), [deployment](DEPLOYMENT.md) and [performance evidence](BACKEND_REVIEW.md).
 
 ## Historical local review · 22 December 2026

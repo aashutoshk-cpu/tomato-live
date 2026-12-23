@@ -2,7 +2,17 @@
 
 Use an isolated evaluation project. Public actor creation and the organizer's mock payment key are intended only for synthetic test orders.
 
-## API and worker host
+## Live release · 23 December 2026
+
+Use [Vercel](https://tomato-live-steel.vercel.app) for the evaluator base URL. Check [health](https://tomato-live-steel.vercel.app/health) and [Swagger UI](https://tomato-live-steel.vercel.app/docs). The [Railway origin](https://tomato-live-production-7c02d469.up.railway.app/health) can be checked independently.
+
+The Hobby deployment uses one API replica with EMBED_WORKER=true, one Postgres service and one Redis service. Railway references supply the private connection URLs. The app uses PORT=3000, HOST=0.0.0.0, EVAL_ENABLED=true and LOCAL_DEMO=false. No map keys or external model credentials are configured. Avoid scaling the embedded worker separately unless switching hosting modes.
+
+The service dashboard sets the Docker start command to `sh -c 'node db.ts && exec node api.ts'` and the HTTP health path to `/health`. Embedded mode also applies the idempotent schema before listening, so `node api.ts` suffices with the current code. Verify the deployed revision when publishing from a public GitHub URL. Check the service settings directly because this workspace did not apply the original railway.toml startup override.
+
+Two synthetic smoke orders reached DELIVERED, one through each origin. Both checked payment signatures, replay rejection, idempotency, cross-customer denial, dispatch, a changing GPS stream and support. Anonymous admin metrics returned 401 through Vercel. Local load controls remained inaccessible. [CI](https://github.com/aashutoshk-cpu/tomato-live/actions/runs/51297648456) separately verified a fresh schema, 300 unique orders, 100 riders and zero stream errors. The large fleet benchmarks were local.
+
+## Alternative separate API and worker host
 
 1. Provide PostgreSQL 17 and Redis 7+ on private networking. Keep PostgreSQL persistent. Set DATABASE_URL and REDIS_URL on the app services. Start from [.env.example](.env.example), generate separate random JWT and admin secrets and configure PAYMENT_WEBHOOK_SECRET with the exact evaluator value from the brief. Keep all secrets in the host's secret manager.
 2. Build the [Dockerfile](Dockerfile). Run `node db.ts` once as a migration job. Start `node api.ts` with HOST=0.0.0.0, the platform PORT, EVAL_ENABLED=true and LOCAL_DEMO=false. Run `node worker.ts` from the same image as an always-on private service. Two workers can share the queue. Do not run the simulator against evaluator data.

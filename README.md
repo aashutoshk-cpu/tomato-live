@@ -2,7 +2,9 @@
 
 [Recorded GPS dashboard](https://tomato-live-steel.vercel.app/#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md)
 
-The public preview shows recorded measurements. The evaluator API, worker and interactive simulator run locally. The preview cannot accept evaluator requests.
+**[Live evaluator API](https://tomato-live-steel.vercel.app/docs)** · [Health](https://tomato-live-steel.vercel.app/health) · [OpenAPI JSON](https://tomato-live-steel.vercel.app/docs/json)
+
+Use `https://tomato-live-steel.vercel.app` as the base URL. Vercel forwards API requests to Railway. The API and dispatch worker share one app instance with private connections to PostgreSQL and Redis. Use synthetic data only. The public benchmark is recorded. Interactive load generation and the city demo stay local.
 
 A dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. Start with [architecture](ARCHITECTURE.md), [deployment and evaluator checks](DEPLOYMENT.md) or the [AI usage log](AI_USAGE.md).
 
@@ -89,7 +91,7 @@ Native Node 26.8.1, PostgreSQL 17, Redis, two worker processes and 100 simulated
 | Burst | 300 | 200 | 300 / 300 | 19.53 s |
 | 120-second issuance window | 300 | 36 | 300 / 300 | 125.98 s |
 
-The paced run began while earlier GPS entries could still be fresh. This can affect offer retries and timing. These are local functional checks with accelerated deliveries. TypeScript and both test suites passed. Docker Compose configuration validated. The container build, hosted CI, external LLM and public deployment were not exercised.
+The paced run began while earlier GPS entries could still be fresh. This can affect offer retries and timing. These are local functional checks with accelerated deliveries. TypeScript and both test suites passed. Docker Compose configuration validated. That earlier local run excluded the container build, CI, external LLM and public deployment. See the [release checks](DEPLOYMENT.md) for current coverage.
 
 ## Live Bengaluru dashboard
 
@@ -146,7 +148,7 @@ Isolated native loopback API on arm64 with Node 26.8.1, PostgreSQL 17, Redis and
 
 At the burst barrier 200 orders had accepted riders and 100 remained waiting. All drained after release. The burst first-offer p95 includes the intentional capacity hold and exceeds the plan's two-second target for available supply. The paced run met the four proposed p95 targets. This is a short local exercise with accelerated deliveries and synchronized GPS writes. It does not establish sustained production capacity or performance over a public network.
 
-With both workers stopped, the isolated integration test passed the contention, stale rider, late acceptance, idempotency, ownership, webhook, tracking and release checks. No public deployment or submission was performed.
+With both workers stopped, the isolated integration test passed the contention, stale rider, late acceptance, idempotency, ownership, webhook, tracking and release checks. That test preceded public deployment.
 
 ## Event-driven tracking and admin metrics
 
