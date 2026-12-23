@@ -36,3 +36,14 @@ Run `node --test server/demo-support.test.mjs` for offline checks. Google Maps l
 - Only the participant can attest to understanding the code. Submission locks links.
 
 Run `node scripts/check-live.mjs` with PUBLIC_API_ORIGIN set to the HTTPS evaluator origin and PAYMENT_WEBHOOK_SECRET injected securely. It creates one synthetic order, verifies the payment gate and replay protection, accepts dispatch, checks a moving authenticated stream and finishes delivery. Use a quiet isolated environment to avoid competing riders near the test pickup.
+
+## Production recovery through 31 January 2027 (IST)
+
+The [availability workflow](https://github.com/aashutoshk-cpu/tomato-live/actions/workflows/availability.yml) runs on GitHub-hosted runners every 30 minutes. Schedules can be delayed. It checks the dashboard, health, OpenAPI and empty order validation. Only a failing API path triggers direct Railway checks. No map or model requests are made.
+
+Set these [repository secrets](https://github.com/aashutoshk-cpu/tomato-live/settings/secrets/actions) separately. Missing secrets leave monitoring and incident alerts enabled.
+
+- TOMATO_RAILWAY is a Railway production project token for tomato-live. The job redeploys only the API service with image reuse requested. It never restarts or redeploys Redis or PostgreSQL.
+- TOMATO_VERCEL is a token scoped to the tomato-live Vercel project with deployment access. The job redeploys the ready production build.
+
+Three consistent failures trigger a cooldown check against GitHub job history and a final live probe. Allow at most one attempt per provider in a rolling 24 hours. Dependency-only failures, mixed diagnostics and unavailable credentials go directly to an assigned GitHub issue. A successful check closes the bot-created incident. Enable GitHub assignment and mention notifications. Run `node --test scripts/availability.test.mjs` to simulate incidents offline. Revoke recovery credentials after the window closes and remove both repository secrets.

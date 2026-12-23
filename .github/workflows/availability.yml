@@ -2,35 +2,53 @@ name: Tomato Live availability
 on:
   workflow_dispatch:
   schedule:
-    # 06:47, 12:47, 18:47 and 00:47 IST. The final UTC day ends at 18:30.
-    - cron: '17 1,7,13,19 23-31 12 *'
-    - cron: '17 1,7,13,19 * 1 *'
-permissions: {}
+    - cron: '17,47 * 23-31 12 *'
+    - cron: '17,47 * 1 *'
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: tomato-production-monitor
+  cancel-in-progress: false
 jobs:
   availability:
+    if: github.ref == 'refs/heads/main' && github.repository == 'aashutoshk-cpu/tomato-live'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 12
     steps:
-      - name: Check public dashboard, API dependencies and tracking contract
-        shell: bash
+      - id: window
         run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(TZ=Asia/Kolkata date +%F)" > 2027-01-31 ]]; then
-            exit 0
-          fi
-          base=https://tomato-live-steel.vercel.app
-          get() {
-            curl --silent --show-error --fail --max-time 10 "$base$1" -o "$RUNNER_TEMP/response"
-          }
-          check_site() {
-            get / && grep -q 'data-fleet' "$RUNNER_TEMP/response" &&
-            get /health && jq -e '.ok == true and .unavailable == 0' "$RUNNER_TEMP/response" &&
-            # A missing POST rewrite can hide behind healthy docs. Empty input never creates an order.
-            [[ "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' "$base/api/orders")" == 400 ]] &&
-            get /docs/json && jq -e '.paths["/api/orders/{id}/track"].get != null and .paths["/api/orders"].post != null' "$RUNNER_TEMP/response"
-          }
-          if ! check_site; then
-            echo 'Retrying after 15 seconds'
-            sleep 15
-            check_site || { echo '::error::Public dashboard, database health or API contract failed twice'; exit 1; }
-          fi
+          if [[ $(date +%s) -lt 1801420200 ]]; then echo 'active=yes' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.active == 'yes'
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - id: probe
+        if: steps.window.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_RAILWAY: ${{ secrets.TOMATO_RAILWAY != '' }}
+          HAS_VERCEL: ${{ secrets.TOMATO_VERCEL != '' }}
+        run: node scripts/availability.mjs probe
+      # Step names are also used for the rolling 24-hour cooldown.
+      - name: Recover railway
+        if: steps.probe.outputs.railway == 'yes'
+        env:
+          TOMATO_RAILWAY: ${{ secrets.TOMATO_RAILWAY }}
+        run: node scripts/availability.mjs railway
+      - name: Recover vercel
+        if: steps.probe.outputs.vercel == 'yes'
+        env:
+          TOMATO_VERCEL: ${{ secrets.TOMATO_VERCEL }}
+        run: node scripts/availability.mjs vercel
+      - name: Verify recovery
+        if: steps.probe.outputs.incident == 'yes'
+        run: node scripts/availability.mjs verify
+      - name: Notify owner or close resolved incident
+        if: always() && steps.window.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status }}
+        run: node scripts/availability.mjs notify
