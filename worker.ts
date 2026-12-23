@@ -82,20 +82,21 @@ export async function dispatch() {
       for (const rider of candidates.rows) {
         if (performance.now() >= deadline) break search;
         if (!(await position(rider.id))) continue;
-        // A unique live slot is a reservation. Conflicting inserts wait or skip.
-        const result = await db.query(
-          `INSERT INTO offers(order_id,rider_id,slot)
- SELECT $1,$2,s FROM generate_series(1,$3::int) s WHERE NOT EXISTS
- (SELECT FROM offers WHERE rider_id=$2 AND slot=s AND state IN ('pending','assigned'))
- ORDER BY s LIMIT 1 ON CONFLICT DO NOTHING RETURNING expires`,
-          [order.id, rider.id, rider.capacity],
-        );
-        if (result.rowCount) {
-          await db.query(
-            "UPDATE orders SET due=(SELECT expires FROM offers WHERE order_id=$1 AND state='pending') WHERE id=$1",
-            args,
+        // Each slot gets its own INSERT. Concurrent workers may all find
+        // slot one free in their snapshot. A loser must try slot two before
+        // giving up on this rider. Both partial unique indexes remain final.
+        for (let slot = 1; slot <= rider.capacity; slot++) {
+          const result = await db.query(
+            "INSERT INTO offers(order_id,rider_id,slot) VALUES($1,$2,$3) ON CONFLICT DO NOTHING RETURNING expires",
+            [order.id, rider.id, slot],
           );
-          return true;
+          if (result.rowCount) {
+            await db.query(
+              "UPDATE orders SET due=(SELECT expires FROM offers WHERE order_id=$1 AND state='pending') WHERE id=$1",
+              args,
+            );
+            return true;
+          }
         }
       }
       if (!partial) {
