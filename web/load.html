@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Load test · Tomato Live</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/load.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/load.js"></script>
+    <script type="module" src="/soak.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/#overview"
+        ><svg width="37" height="37" viewBox="0 0 40 40">
+          <path
+            fill="#ef392e"
+            d="M3 20C3 11 10 8 19 10C33 5 40 17 35 28C29 41 4 39 3 20"
+          />
+          <path
+            stroke="#fff"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+            d="M9 20Q9 16 13 15"
+          />
+          <path
+            fill="#168653"
+            d="M19 9Q18 4 23 1L25 3L22 8Q28 5 32 11L23 11L20 16L17 11L10 10Q12 6 19 9"
+          /></svg
+        >Tomato<span>Live</span></a
+      >
+      <a class="back" href="/#overview"
+        ><i data-lucide="arrow-left"></i>Dashboard</a
+      >
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h1>Load test</h1>
+          <p>Local simulation · 2 dispatch workers</p>
+        </div>
+      </div>
+      <section class="box setup">
+        <fieldset id="settings" disabled aria-label="Load test settings">
+          <div class="choices">
+            <h2>Scenario</h2>
+            <button data-preset="original">Original brief</button>
+            <button data-preset="concurrent">1,000 viewers</button>
+            <button data-preset="fleet">1,000 riders</button>
+            <button data-preset="fleet5k">5,000 riders</button>
+            <button data-preset="fleet10k">10,000 riders</button>
+          </div>
+          <div class="fields">
+            <label
+              >Users<input id="users" type="number" min="1" max="1000" required
+            /></label>
+            <label
+              >Orders<input
+                id="orders"
+                type="number"
+                min="1"
+                max="1000"
+                required
+            /></label>
+            <label
+              >Riders<input
+                id="riders"
+                type="number"
+                min="1"
+                max="10000"
+                required
+            /></label>
+            <label
+              >Rider capacity<input
+                id="capacity"
+                type="number"
+                min="1"
+                max="10"
+                required
+            /></label>
+            <label
+              >Duration (sec)<input
+                id="duration"
+                type="number"
+                min="1"
+                max="600"
+                required
+            /></label>
+          </div>
+          <label class="schedule"
+            >GPS schedule
+            <select id="generator">
+              <option value="">Single generator · synchronized</option>
+              <option value="batch">
+                Synchronized batches · 4–6 generators
+              </option>
+              <option value="pipeline">
+                Synchronized pipeline · 4–6 generators
+              </option>
+              <option value="burst">4 generators · synchronized</option>
+              <option value="spread">4 generators · staggered</option>
+            </select>
+            <small>Distributed options require 1,000+ riders</small>
+          </label>
+          <label class="hold"
+            ><input type="checkbox" id="hold" /> Hold all orders for 30 seconds
+            after assignment</label
+          >
+        </fieldset>
+        <p id="validation" role="alert"></p>
+        <div class="actions">
+          <p id="preview" aria-live="polite"></p>
+          <button id="run" disabled>Connecting…</button>
+        </div>
+      </section>
+      <section class="box stage">
+        <div class="row">
+          <strong id="phase" role="status">Ready to run</strong
+          ><time id="elapsed">00:00</time>
+        </div>
+        <p id="scenario" hidden></p>
+        <div class="segments">
+          <span>Set up</span><span>Ramp up</span
+          ><span id="holdStep">Hold 30s</span><span>Deliver</span
+          ><span>Verify</span>
+        </div>
+        <p id="note">Waiting for the local backend.</p>
+        <div class="safe">
+          <i data-lucide="shield-check"></i>Isolated data · No Google Maps
+          requests
+        </div>
+      </section>
+      <div class="tiles" id="tiles"></div>
+      <section id="soak" class="box" aria-labelledby="soakTitle" hidden>
+        <div class="top">
+          <h2 id="soakTitle">30-minute GPS test under CPU contention</h2>
+          <small id="soakState"></small>
+        </div>
+        <div id="soakReport"></div>
+      </section>
+      <section
+        id="distributed"
+        class="box fleets"
+        aria-labelledby="distributedTitle"
+      >
+        <div class="row">
+          <h2 id="distributedTitle">Distributed GPS latency</h2>
+          <small id="distributedState"></small>
+        </div>
+        <p>
+          300 orders in 120 seconds · Synchronized before and after · Staggered
+          reference
+        </p>
+        <div class="fleetGrid">
+          <div>
+            <h3>5,000 riders <small id="fiveGoal"></small></h3>
+            <p class="batchDelta" id="fiveDelta"></p>
+            <table id="fiveGps" aria-label="5,000 rider GPS comparison"></table>
+          </div>
+          <div>
+            <h3>10,000 riders <small id="tenGoal"></small></h3>
+            <p class="batchDelta" id="tenDelta"></p>
+            <table id="tenGps" aria-label="10,000 rider GPS comparison"></table>
+          </div>
+        </div>
+        <details>
+          <summary>Batched GPS p99 by wave and timing breakdown</summary>
+          <p>
+            Each row covers one wave. The ≥100 ms count includes all slow fixes.
+            Retries count repeated batch requests. Shard and timings refer to
+            the fix at the 99th percentile. Server time includes database and
+            Redis waits. Times are in milliseconds.
+          </p>
+          <div id="tailHistory"></div>
+        </details>
+        <details>
+          <summary>Scheduled p95 by synchronized wave</summary>
+          <div id="waveHistory"></div>
+        </details>
+        <details>
+          <summary>GPS profiling trials · scheduled p95</summary>
+          <table aria-label="Full retry-safe GPS trials">
+            <thead>
+              <tr>
+                <th>Build</th>
+                <th>5,000</th>
+                <th>10,000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Reliable gateway baseline</th>
+                <td>70 ms</td>
+                <td>172 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Grouped session checks · 28 waves</th>
+                <td>322 ms</td>
+                <td>263 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Compact requests · trial 1</th>
+                <td>83 ms</td>
+                <td>205 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Compact requests · trial 2</th>
+                <td>149 ms</td>
+                <td>143 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Overlapping HTTP sends · busy host</th>
+                <td>245 ms</td>
+                <td>313 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">22 Dec · last local run · 28 waves</th>
+                <td>307 ms</td>
+                <td>351 ms</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            All trials include every fix from startup to delivery drain,
+            normally 27 waves. Other processes shared the machine. Differences
+            include changes in host load.
+          </p>
+        </details>
+        <details>
+          <summary>Earlier synchronized trials · scheduled p95</summary>
+          <table aria-label="Previous full trials on this Mac">
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th>5,000</th>
+                <th>10,000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pipeline · 20 sockets × 24 requests</th>
+                <td>102 ms</td>
+                <td>130 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Pipeline · 12 sockets × 16 requests</th>
+                <td>109 ms</td>
+                <td>103 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Batches · mixed shards</th>
+                <td>531 ms</td>
+                <td>159 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Batches · one shard per group</th>
+                <td>158 ms</td>
+                <td>444 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Batches · repeat before enrollment</th>
+                <td>43 ms</td>
+                <td>111 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Batches · before shared sessions and retries
+                </th>
+                <td>52 ms</td>
+                <td>68 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">Shared sessions · first retry-safe run</th>
+                <td>84 ms</td>
+                <td>252 ms</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Each trial includes 27 synchronized waves. Background CPU and memory
+            use varied across trials. The main comparison shows the latest
+            verified run for each mode, or a provisional sample during a test.
+          </p>
+        </details>
+        <p>
+          Each rider sends one ping every 5 seconds. Burst, Pipelined and
+          Batched start all riders together. Pipelined sends separate HTTP
+          requests over open sockets. Batched groups up to 100 authenticated
+          fixes per request. Each batch uses a scoped fleet session. The
+          scheduled time includes retries. The POST count shows planned requests
+          before retries. Burst and Staggered share one Redis instance per test.
+          Staggered starts 100 groups 50 ms apart.
+        </p>
+        <p>
+          Target &lt;100 ms for p95 and p99 from scheduled send to
+          acknowledgement, including generator delay. Generator setup covers
+          startup and rider enrollment before the first GPS deadline. No fixes
+          are sent during enrollment. Pipelined request time starts before
+          building the wave, with sockets already open. Redis wait is part of
+          server time. CPU and peak memory sum all Redis instances. A cycle is
+          late if the coordinator finishes collecting results after the next
+          five-second boundary.
+        </p>
+      </section>
+      <section id="fleets" class="box fleets" aria-labelledby="fleetTitle">
+        <div class="row">
+          <h2 id="fleetTitle">Single-generator baseline</h2>
+          <small id="fleetState"></small>
+        </div>
+        <p>
+          300 orders in two minutes · One GPS ping per rider every five seconds
+          · Google Maps off
+        </p>
+        <div class="fleetGrid">
+          <div>
+            <h3>API latency <small>p95 in ms</small></h3>
+            <table
+              aria-label="Client and server latency by fleet size"
+              id="fleetApi"
+            ></table>
+          </div>
+          <div>
+            <h3>Redis <small>Isolated instance</small></h3>
+            <table
+              aria-label="Redis performance by fleet size"
+              id="fleetRedis"
+            ></table>
+          </div>
+        </div>
+        <p>
+          GPS API time includes waiting for a connection. GPS server time starts
+          when the API receives the request. Redis CPU is a percentage of one
+          core.
+        </p>
+        <details>
+          <summary>Delivery and GPS checks</summary>
+          <table
+            aria-label="Verification by fleet size"
+            id="fleetChecks"
+          ></table>
+          <p>
+            Each burst is due before the next five-second boundary. Pings
+            continue until deliveries finish, so longer runs can have more
+            bursts.
+          </p>
+        </details>
+      </section>
+      <section class="box comparison" id="comparison" hidden>
+        <div class="row">
+          <h2>Engineering targets</h2>
+          <small id="score"></small>
+        </div>
+        <table aria-label="End-to-end p95 in milliseconds">
+          <thead>
+            <tr>
+              <th>p95 · ms</th>
+              <th>Target</th>
+              <th id="beforeLabel">Before</th>
+              <th id="afterLabel">Current</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody id="benchRows"></tbody>
+        </table>
+        <p id="benchInfo"></p>
+        <details>
+          <summary>API profile</summary>
+          <div class="readings" id="timings"></div>
+          <p>
+            Server timings exclude client queues and network transit. SQL
+            includes connection wait. Queue depth is sampled when each order
+            insert starts.
+          </p>
+        </details>
+      </section>
+      <section class="box resources">
+        <div class="row">
+          <h2>Rider GPS &amp; Redis</h2>
+          <small id="sampleState"></small>
+        </div>
+        <div class="readings" id="gpsStats"></div>
+        <p id="target" hidden></p>
+        <div class="resourceGrid">
+          <div>
+            <table aria-label="Isolated Redis performance">
+              <thead>
+                <tr>
+                  <th>Redis</th>
+                  <th id="sampleLabel">Latest</th>
+                  <th>Mean</th>
+                  <th>Peak</th>
+                </tr>
+              </thead>
+              <tbody id="redisTable"></tbody>
+            </table>
+            <p>
+              Rates use roughly one-second samples. Each rider sends a GPS
+              update every five seconds. CPU is relative to one core.
+            </p>
+          </div>
+          <div>
+            <div class="readings" id="resourceStats"></div>
+            <p id="burst"></p>
+          </div>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="box plot">
+          <h2>Concurrent activity</h2>
+          <div class="keys">
+            <span>Viewers</span><span>Assigned</span><span>Waiting</span>
+          </div>
+          <svg
+            id="chart"
+            viewBox="0 0 600 212"
+            role="img"
+            aria-label="Viewers, assigned orders and queue depth over time"
+          ></svg>
+          <div class="queue" id="queue"></div>
+          <p id="peaks"></p>
+        </section>
+        <section class="box">
+          <h2>Performance <small>ms</small></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Latency</th>
+                <th>p50</th>
+                <th>p95</th>
+                <th>p99</th>
+              </tr>
+            </thead>
+            <tbody id="latency"></tbody>
+          </table>
+          <p>
+            p95 means 95% of samples took this long or less. Tracking updates
+            exclude the initial position.
+          </p>
+        </section>
+      </div>
+      <div id="audit" class="box"></div>
+    </main>
+  </body>
+</html>

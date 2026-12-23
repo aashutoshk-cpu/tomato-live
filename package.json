@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@fontsource-variable/inter": "^5.3.2",
+    "fast-jwt": "^6.3.8",
+    "fastify": "^5.12.10",
+    "leaflet": "^1.9.4",
+    "lucide": "^1.94.0",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  },
+  "type": "module",
+  "scripts": {
+    "soak": "node soak.ts",
+    "start": "node --env-file-if-exists=.env api.ts",
+    "worker": "node --env-file-if-exists=.env worker.ts",
+    "migrate": "node --env-file-if-exists=.env db.ts",
+    "test": "node --env-file-if-exists=.env --test test.ts support.test.ts google.test.ts load-config.test.ts redis-sample.test.ts soak.test.js",
+    "sim": "node --env-file-if-exists=.env sim.ts",
+    "check": "tsc --noEmit",
+    "city": "node --env-file=.env demo.ts"
+  }
+}

@@ -1,0 +1,1092 @@
+{
+  "burst5000": {
+    "generators": {
+      "count": 4,
+      "mode": "burst",
+      "scheduled": {
+        "samples": 135000,
+        "p50": 93,
+        "p95": 212,
+        "p99": 301
+      },
+      "socket": {
+        "samples": 135000,
+        "p50": 64,
+        "p95": 172,
+        "p99": 236
+      },
+      "server": {
+        "samples": 135000,
+        "p50": 6.23,
+        "p95": 16.49,
+        "p99": 30.36
+      },
+      "redis": {
+        "samples": 135000,
+        "p50": 6.21,
+        "p95": 16.43,
+        "p99": 30.25
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 5000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "burst"
+    },
+    "redisStats": {
+      "cpu": 2.0612209054721453,
+      "commands": 964296,
+      "writes": 135000,
+      "geoUs": 2.21,
+      "memory": 4177632,
+      "peakMemory": 5404672,
+      "rss": 8765440,
+      "evictions": 0,
+      "clients": 9,
+      "ops": 233.3457628838701,
+      "writeRate": 0,
+      "peakWrites": 5037.104571550177,
+      "peakOps": 40012.86895086332,
+      "peakCpu": 8.740763975451427,
+      "peakRss": 11337728,
+      "avgCpu": 1.5913441991974582,
+      "avgOps": 7141.686987469705,
+      "avgWrites": 999.8690628282694,
+      "activeRiders": 5000,
+      "ping": {
+        "samples": 136,
+        "p50": 0.5,
+        "p95": 3.25,
+        "p99": 5.98
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 372.55387500000006,
+      "maxLateMs": 18,
+      "accepted": 135000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 3,
+        "p95": 5,
+        "p99": 9
+      },
+      "gps": {
+        "samples": 135000,
+        "p50": 75,
+        "p95": 190,
+        "p99": 256
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 48,
+        "p95": 95,
+        "p99": 103
+      },
+      "tracking": {
+        "samples": 649,
+        "p50": 10,
+        "p95": 41,
+        "p99": 68
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2464,
+        "p95": 4745,
+        "p99": 4949
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 29.507583,
+      "p95": {
+        "offersServer": 3.133,
+        "createSql": 1.142,
+        "createServer": 1.795,
+        "gpsServer": 16.49,
+        "gpsRedis": 16.43
+      }
+    },
+    "delivered": 300,
+    "elapsed": 135036,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 134.742015
+  },
+  "burst10000": {
+    "generators": {
+      "count": 4,
+      "mode": "burst",
+      "scheduled": {
+        "samples": 280000,
+        "p50": 168,
+        "p95": 636,
+        "p99": 786
+      },
+      "socket": {
+        "samples": 280000,
+        "p50": 134,
+        "p95": 475,
+        "p99": 604
+      },
+      "server": {
+        "samples": 280000,
+        "p50": 6.76,
+        "p95": 25.3,
+        "p99": 50.56
+      },
+      "redis": {
+        "samples": 280000,
+        "p50": 6.74,
+        "p95": 25.21,
+        "p99": 50.47
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 10000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "burst"
+    },
+    "redisStats": {
+      "cpu": 1.9023414017972713,
+      "commands": 2004478,
+      "writes": 280000,
+      "geoUs": 2.82,
+      "memory": 6948064,
+      "peakMemory": 9276384,
+      "rss": 9289728,
+      "evictions": 0,
+      "clients": 9,
+      "ops": 184.09755501275174,
+      "writeRate": 0,
+      "peakWrites": 10026.96920818927,
+      "peakOps": 80036.2526778724,
+      "peakCpu": 19.70545763331513,
+      "peakRss": 15810560,
+      "avgCpu": 3.118083353155658,
+      "avgOps": 14315.068149774377,
+      "avgWrites": 1999.6842397458554,
+      "activeRiders": 10000,
+      "ping": {
+        "samples": 141,
+        "p50": 0.79,
+        "p95": 2.94,
+        "p99": 5.28
+      },
+      "waves": 28,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 1034.7799999999988,
+      "maxLateMs": 2,
+      "accepted": 280000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 3,
+        "p95": 6,
+        "p99": 25
+      },
+      "gps": {
+        "samples": 280000,
+        "p50": 146,
+        "p95": 502,
+        "p99": 622
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 47,
+        "p95": 94,
+        "p99": 100
+      },
+      "tracking": {
+        "samples": 803,
+        "p50": 10,
+        "p95": 94,
+        "p99": 179
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2488,
+        "p95": 4546,
+        "p99": 4938
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 69.402623,
+      "p95": {
+        "offersServer": 3.167,
+        "createSql": 1.505,
+        "createServer": 2.455,
+        "gpsServer": 25.3,
+        "gpsRedis": 25.21
+      }
+    },
+    "delivered": 300,
+    "elapsed": 140058,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 467.140607
+  },
+  "spread5000": {
+    "generators": {
+      "count": 4,
+      "mode": "spread",
+      "scheduled": {
+        "samples": 135000,
+        "p50": 3,
+        "p95": 7,
+        "p99": 13
+      },
+      "socket": {
+        "samples": 135000,
+        "p50": 1,
+        "p95": 1,
+        "p99": 2
+      },
+      "server": {
+        "samples": 135000,
+        "p50": 0.53,
+        "p95": 1.76,
+        "p99": 3.37
+      },
+      "redis": {
+        "samples": 135000,
+        "p50": 0.5,
+        "p95": 1.67,
+        "p99": 3.18
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 5000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "spread"
+    },
+    "redisStats": {
+      "cpu": 3.710358494827498,
+      "commands": 964268,
+      "writes": 135000,
+      "geoUs": 3.11,
+      "memory": 4241328,
+      "peakMemory": 5283008,
+      "rss": 10862592,
+      "evictions": 0,
+      "clients": 9,
+      "ops": 420.04058432050994,
+      "writeRate": 0,
+      "peakWrites": 1085.110542019433,
+      "peakOps": 8707.713992414187,
+      "peakCpu": 2.776531176014168,
+      "peakRss": 11354112,
+      "avgCpu": 2.102132893765956,
+      "avgOps": 7144.382011563833,
+      "avgWrites": 1000.2754246007859,
+      "activeRiders": 5000,
+      "ping": {
+        "samples": 136,
+        "p50": 0.57,
+        "p95": 1.93,
+        "p99": 2.66
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 4983.387041999995,
+      "maxLateMs": 93,
+      "accepted": 135000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 4,
+        "p95": 7,
+        "p99": 11
+      },
+      "gps": {
+        "samples": 135000,
+        "p50": 2,
+        "p95": 5,
+        "p99": 9
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 49,
+        "p95": 95,
+        "p99": 102
+      },
+      "tracking": {
+        "samples": 614,
+        "p50": 2,
+        "p95": 5,
+        "p99": 33
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 1419,
+        "p95": 4339,
+        "p99": 4782
+      }
+    },
+    "profile": {
+      "maxQueue": 1,
+      "serverLoopMaxMs": 38.567935,
+      "p95": {
+        "offersServer": 3.015,
+        "createSql": 1.257,
+        "createServer": 2.449,
+        "gpsServer": 1.76,
+        "gpsRedis": 1.67
+      }
+    },
+    "delivered": 300,
+    "elapsed": 134974,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 114.884607
+  },
+  "spread10000": {
+    "generators": {
+      "count": 4,
+      "mode": "spread",
+      "scheduled": {
+        "samples": 280000,
+        "p50": 5,
+        "p95": 18,
+        "p99": 34
+      },
+      "socket": {
+        "samples": 280000,
+        "p50": 1,
+        "p95": 3,
+        "p99": 6
+      },
+      "server": {
+        "samples": 280000,
+        "p50": 1.1,
+        "p95": 5.78,
+        "p99": 10.81
+      },
+      "redis": {
+        "samples": 280000,
+        "p50": 1.08,
+        "p95": 5.67,
+        "p99": 10.57
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 10000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "spread"
+    },
+    "redisStats": {
+      "cpu": 1.6168999266332744,
+      "commands": 1996734,
+      "writes": 280000,
+      "geoUs": 3.35,
+      "memory": 7308064,
+      "peakMemory": 9388144,
+      "rss": 12550144,
+      "evictions": 0,
+      "clients": 9,
+      "ops": 166.1198554755394,
+      "writeRate": 0,
+      "peakWrites": 2327.944157453697,
+      "peakOps": 16371.60067567968,
+      "peakCpu": 5.498640638933811,
+      "peakRss": 15581184,
+      "avgCpu": 3.8946751016981733,
+      "avgOps": 14229.521250169098,
+      "avgWrites": 1995.4434156502375,
+      "activeRiders": 10000,
+      "ping": {
+        "samples": 140,
+        "p50": 0.74,
+        "p95": 24.19,
+        "p99": 37.3
+      },
+      "waves": 28,
+      "missedDeadlines": 4,
+      "failures": 0,
+      "maxWaveMs": 5073.788333,
+      "maxLateMs": 123,
+      "accepted": 280000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 3,
+        "p95": 17,
+        "p99": 47
+      },
+      "gps": {
+        "samples": 280000,
+        "p50": 3,
+        "p95": 14,
+        "p99": 24
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 44,
+        "p95": 96,
+        "p99": 102
+      },
+      "tracking": {
+        "samples": 854,
+        "p50": 3,
+        "p95": 59,
+        "p99": 159
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 1640,
+        "p95": 4768,
+        "p99": 4977
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 77.660159,
+      "p95": {
+        "offersServer": 3.675,
+        "createSql": 3.869,
+        "createServer": 5.991,
+        "gpsServer": 5.78,
+        "gpsRedis": 5.67
+      }
+    },
+    "delivered": 300,
+    "elapsed": 140363,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 417.595391
+  },
+  "pipeline10000": {
+    "generators": {
+      "count": 6,
+      "mode": "pipeline",
+      "stores": 4,
+      "waveP95": [
+        166,
+        103,
+        76,
+        65,
+        71,
+        64,
+        61,
+        74,
+        61,
+        89,
+        109,
+        69,
+        46,
+        56,
+        130,
+        89,
+        147,
+        77,
+        339,
+        60,
+        118,
+        135,
+        137,
+        84,
+        65,
+        60,
+        57
+      ],
+      "scheduled": {
+        "samples": 270000,
+        "p50": 47,
+        "p95": 139,
+        "p99": 325
+      },
+      "socket": null,
+      "server": {
+        "samples": 270000,
+        "p50": 3.7,
+        "p95": 12.31,
+        "p99": 34.07
+      },
+      "redis": {
+        "samples": 270000,
+        "p50": 3.67,
+        "p95": 12.22,
+        "p99": 33.89
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 10000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "pipeline"
+    },
+    "redisStats": {
+      "cpu": 7.980913091620159,
+      "commands": 1686604,
+      "writes": 270000,
+      "geoUs": 1.907279,
+      "memory": 11748800,
+      "peakMemory": 13886016,
+      "rss": 39469056,
+      "evictions": 0,
+      "clients": 44,
+      "ops": 1073.6654383352138,
+      "writeRate": 0,
+      "peakWrites": 10068.07613241967,
+      "peakOps": 71044.81922995769,
+      "peakCpu": 14.556064522664178,
+      "peakRss": 40812544,
+      "avgCpu": 3.1155979651388046,
+      "avgOps": 12453.465534428758,
+      "avgWrites": 1993.8021625952388,
+      "activeRiders": 10000,
+      "ping": {
+        "samples": 137,
+        "p50": 0.77,
+        "p95": 1.93,
+        "p99": 20.29
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 347,
+      "maxLateMs": 0,
+      "accepted": 270000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 3,
+        "p95": 7,
+        "p99": 25
+      },
+      "gps": {
+        "samples": 270000,
+        "p50": 45,
+        "p95": 138,
+        "p99": 323
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 47,
+        "p95": 98,
+        "p99": 102
+      },
+      "tracking": {
+        "samples": 816,
+        "p50": 6,
+        "p95": 19,
+        "p99": 82
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2798,
+        "p95": 4756,
+        "p99": 4939
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 53.510143,
+      "p95": {
+        "offersServer": 3.079,
+        "createSql": 1.603,
+        "createServer": 2.477,
+        "gpsServer": 12.31,
+        "gpsRedis": 12.22
+      }
+    },
+    "delivered": 300,
+    "elapsed": 135441,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 161.087487
+  },
+  "pipeline5000": {
+    "generators": {
+      "count": 4,
+      "mode": "pipeline",
+      "stores": 4,
+      "waveP95": [
+        81,
+        63,
+        42,
+        39,
+        47,
+        62,
+        72,
+        49,
+        64,
+        40,
+        55,
+        46,
+        52,
+        88,
+        64,
+        41,
+        51,
+        51,
+        74,
+        137,
+        110,
+        158,
+        278,
+        84,
+        67,
+        78,
+        298
+      ],
+      "scheduled": {
+        "samples": 135000,
+        "p50": 40,
+        "p95": 139,
+        "p99": 263
+      },
+      "socket": null,
+      "server": {
+        "samples": 135000,
+        "p50": 3.84,
+        "p95": 16.68,
+        "p99": 33.6
+      },
+      "redis": {
+        "samples": 135000,
+        "p50": 3.8,
+        "p95": 16.54,
+        "p99": 33.37
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 5000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "pipeline"
+    },
+    "redisStats": {
+      "cpu": 8.409562486382125,
+      "commands": 841742,
+      "writes": 135000,
+      "geoUs": 2.0820119999999998,
+      "memory": 8316384,
+      "peakMemory": 9733008,
+      "rss": 26574848,
+      "evictions": 0,
+      "clients": 36,
+      "ops": 775.0748835373097,
+      "writeRate": 0,
+      "peakWrites": 5013.684435530971,
+      "peakOps": 35540.12463627426,
+      "peakCpu": 11.113842625676215,
+      "peakRss": 34963456,
+      "avgCpu": 2.0322059956524487,
+      "avgOps": 6242.47065973572,
+      "avgWrites": 1001.3278491192208,
+      "activeRiders": 5000,
+      "ping": {
+        "samples": 136,
+        "p50": 0.68,
+        "p95": 3.15,
+        "p99": 12.54
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 360,
+      "maxLateMs": 0,
+      "accepted": 135000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 3,
+        "p95": 9,
+        "p99": 32
+      },
+      "gps": {
+        "samples": 135000,
+        "p50": 38,
+        "p95": 138,
+        "p99": 262
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 44,
+        "p95": 96,
+        "p99": 101
+      },
+      "tracking": {
+        "samples": 670,
+        "p50": 6,
+        "p95": 30,
+        "p99": 73
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2308,
+        "p95": 4638,
+        "p99": 4935
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 62.717951,
+      "p95": {
+        "offersServer": 3.307,
+        "createSql": 1.771,
+        "createServer": 3.655,
+        "gpsServer": 16.68,
+        "gpsRedis": 16.54
+      }
+    },
+    "delivered": 300,
+    "elapsed": 134844,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 325.058559
+  },
+  "batch5000": {
+    "generators": {
+      "count": 4,
+      "posts": 52,
+      "setupMs": 467,
+      "mode": "batch",
+      "stores": 4,
+      "waveP95": [
+        90,
+        186,
+        286,
+        390,
+        124,
+        41,
+        47,
+        206,
+        37,
+        58,
+        139,
+        266,
+        46,
+        57,
+        119,
+        128,
+        56,
+        106,
+        34,
+        26,
+        103,
+        36,
+        38,
+        36,
+        47,
+        37,
+        36
+      ],
+      "scheduled": {
+        "samples": 135000,
+        "p50": 41,
+        "p95": 245,
+        "p99": 363
+      },
+      "socket": {
+        "samples": 135000,
+        "p50": 3,
+        "p95": 61,
+        "p99": 179
+      },
+      "server": {
+        "samples": 135000,
+        "p50": 30.21,
+        "p95": 125.47,
+        "p99": 180.29
+      },
+      "redis": {
+        "samples": 135000,
+        "p50": 24.34,
+        "p95": 91.95,
+        "p99": 156.58
+      },
+      "validate": {
+        "samples": 135000,
+        "p50": 0.26,
+        "p95": 2.95,
+        "p99": 8.92
+      },
+      "session": {
+        "samples": 135000,
+        "p50": 5.13,
+        "p95": 46.21,
+        "p99": 62.96
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 5000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "batch"
+    },
+    "redisStats": {
+      "cpu": 10.301817197423523,
+      "commands": 837266,
+      "writes": 135000,
+      "geoUs": 2.8397520000000003,
+      "memory": 9731104,
+      "peakMemory": 10943520,
+      "rss": 30408704,
+      "evictions": 0,
+      "clients": 36,
+      "ops": 1077.7838393119555,
+      "writeRate": 0,
+      "peakWrites": 5400.776548711776,
+      "peakOps": 35287.03631375017,
+      "peakCpu": 15.701720256060598,
+      "peakRss": 35323904,
+      "avgCpu": 2.8661463275392496,
+      "avgOps": 6209.437415063387,
+      "avgWrites": 1001.3546730935772,
+      "activeRiders": 5000,
+      "ping": {
+        "samples": 136,
+        "p50": 0.91,
+        "p95": 12.35,
+        "p99": 30.89
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 396,
+      "maxLateMs": 0,
+      "accepted": 135000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 4,
+        "p95": 13,
+        "p99": 34
+      },
+      "gps": {
+        "samples": 135000,
+        "p50": 39,
+        "p95": 244,
+        "p99": 360
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 43,
+        "p95": 96,
+        "p99": 100
+      },
+      "tracking": {
+        "samples": 686,
+        "p50": 44,
+        "p95": 286,
+        "p99": 353
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2572,
+        "p95": 4741,
+        "p99": 4977
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 62.128127,
+      "p95": {
+        "offersServer": 3.547,
+        "createSql": 3.161,
+        "createServer": 5.887,
+        "gpsServer": 125.47,
+        "gpsRedis": 91.95
+      }
+    },
+    "delivered": 300,
+    "elapsed": 134819,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 141.557759
+  },
+  "batch10000": {
+    "generators": {
+      "count": 6,
+      "posts": 104,
+      "setupMs": 1646,
+      "mode": "batch",
+      "stores": 6,
+      "waveP95": [
+        683,
+        150,
+        41,
+        46,
+        104,
+        337,
+        97,
+        227,
+        97,
+        106,
+        68,
+        197,
+        520,
+        275,
+        235,
+        327,
+        63,
+        65,
+        44,
+        65,
+        134,
+        264,
+        158,
+        65,
+        244,
+        52,
+        58
+      ],
+      "scheduled": {
+        "samples": 270000,
+        "p50": 82,
+        "p95": 313,
+        "p99": 659
+      },
+      "socket": {
+        "samples": 270000,
+        "p50": 5,
+        "p95": 27,
+        "p99": 536
+      },
+      "server": {
+        "samples": 270000,
+        "p50": 56.02,
+        "p95": 193.24,
+        "p99": 284.39
+      },
+      "redis": {
+        "samples": 270000,
+        "p50": 41.85,
+        "p95": 163.09,
+        "p99": 214.86
+      },
+      "validate": {
+        "samples": 270000,
+        "p50": 0.26,
+        "p95": 3.86,
+        "p99": 14.79
+      },
+      "session": {
+        "samples": 270000,
+        "p50": 11.26,
+        "p95": 53.7,
+        "p99": 89.46
+      }
+    },
+    "config": {
+      "users": 300,
+      "orders": 300,
+      "riders": 10000,
+      "capacity": 2,
+      "duration": 120,
+      "hold": false,
+      "generator": "batch"
+    },
+    "redisStats": {
+      "cpu": 14.183583821552418,
+      "commands": 1675852,
+      "writes": 270000,
+      "geoUs": 3.375175,
+      "memory": 16504864,
+      "peakMemory": 18610336,
+      "rss": 51986432,
+      "evictions": 0,
+      "clients": 66,
+      "ops": 1136.707519092606,
+      "writeRate": 0,
+      "peakWrites": 10418.1276462858,
+      "peakOps": 70499.4562198554,
+      "peakCpu": 29.555948977995712,
+      "peakRss": 56557568,
+      "avgCpu": 5.4969245923109264,
+      "avgOps": 12380.656427210255,
+      "avgWrites": 1994.9447103567202,
+      "activeRiders": 10000,
+      "ping": {
+        "samples": 137,
+        "p50": 2.44,
+        "p95": 15.12,
+        "p99": 26.23
+      },
+      "waves": 27,
+      "missedDeadlines": 0,
+      "failures": 0,
+      "maxWaveMs": 707,
+      "maxLateMs": 1,
+      "accepted": 270000
+    },
+    "latency": {
+      "create": {
+        "samples": 300,
+        "p50": 5,
+        "p95": 23,
+        "p99": 93
+      },
+      "gps": {
+        "samples": 270000,
+        "p50": 80,
+        "p95": 308,
+        "p99": 649
+      },
+      "firstOffer": {
+        "samples": 300,
+        "p50": 48,
+        "p95": 97,
+        "p99": 124
+      },
+      "tracking": {
+        "samples": 892,
+        "p50": 82,
+        "p95": 342,
+        "p99": 418
+      },
+      "initialFixAge": {
+        "samples": 300,
+        "p50": 2455,
+        "p95": 4758,
+        "p99": 4999
+      }
+    },
+    "profile": {
+      "maxQueue": 0,
+      "serverLoopMaxMs": 98.041855,
+      "p95": {
+        "offersServer": 3.659,
+        "createSql": 3.015,
+        "createServer": 6.331,
+        "gpsServer": 193.24,
+        "gpsRedis": 163.09
+      }
+    },
+    "delivered": 300,
+    "elapsed": 135342,
+    "streamErrors": 0,
+    "clientLoopMaxMs": 425.459711
+  }
+}

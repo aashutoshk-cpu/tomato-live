@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tomato Live · Bengaluru</title>
+    <link rel="stylesheet" href="/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/leaflet.js"></script>
+    <script defer src="/icons.js"></script>
+    <script type="module" src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#overview"
+        ><svg width="37" height="37" viewBox="0 0 40 40">
+          <path
+            fill="#ef392e"
+            d="M3 20C3 11 10 8 19 10C33 5 40 17 35 28C29 41 4 39 3 20"
+          />
+          <path
+            stroke="#fff"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+            d="M9 20Q9 16 13 15"
+          />
+          <path
+            fill="#168653"
+            d="M19 9Q18 4 23 1L25 3L22 8Q28 5 32 11L23 11L20 16L17 11L10 10Q12 6 19 9"
+          /></svg
+        >Tomato<span>Live</span></a
+      >
+      <nav>
+        <button data-page="overview">
+          <i data-lucide="layout-dashboard"></i>Overview</button
+        ><button data-page="orders"><i data-lucide="package"></i>Orders</button
+        ><button data-page="riders"><i data-lucide="bike"></i>Riders</button>
+        <button id="load-mode"><i data-lucide="gauge"></i>Load test</button>
+      </nav>
+      <div class="end">
+        <button id="customer">
+          <i data-lucide="smartphone"></i>Customer view</button
+        ><span class="avatar" title="Demo administrator">AD</span>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Dispatch overview</h1>
+        <span id="live">Connecting</span>
+        <div class="time">
+          <i data-lucide="map-pin"></i>Bengaluru <b>·</b> <time></time>
+        </div>
+      </div>
+      <section id="stats"></section>
+      <section id="ops" aria-label="Live operations" hidden>
+        <article>
+          <h2>
+            <i data-lucide="radio"></i>Live tracking
+            <small id="gateway-state"></small>
+          </h2>
+          <dl>
+            <div>
+              <dt>Viewers</dt>
+              <dd id="viewers"></dd>
+            </div>
+            <div>
+              <dt>Streams</dt>
+              <dd id="streams"></dd>
+            </div>
+            <div>
+              <dt>Peak streams</dt>
+              <dd id="peak"></dd>
+            </div>
+            <div>
+              <dt>Updates/s</dt>
+              <dd id="rate"></dd>
+            </div>
+          </dl>
+        </article>
+        <article>
+          <h2><i data-lucide="route"></i>Dispatch queue</h2>
+          <dl>
+            <div>
+              <dt>Waiting</dt>
+              <dd id="waiting"></dd>
+            </div>
+            <div>
+              <dt>Offered</dt>
+              <dd id="offered"></dd>
+            </div>
+            <div>
+              <dt>Assigned</dt>
+              <dd id="assigned"></dd>
+            </div>
+            <div>
+              <dt>Oldest wait</dt>
+              <dd id="oldest"></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+      <details id="usage" hidden>
+        <summary>
+          <span class="usage-title"
+            ><i data-lucide="chart-no-axes-column"></i>Google Maps API
+            usage</span
+          >
+          <span class="usage-quota">
+            <span
+              ><span><strong id="used"></strong> requests used</span
+              ><span
+                ><strong id="remaining"></strong>
+                <span id="balance-label">left</span></span
+              ></span
+            >
+            <progress
+              id="quota-bar"
+              aria-label="Daily Routes requests used"
+            ></progress>
+          </span>
+          <span class="usage-riders"
+            ><span>Riders</span><span><b id="google-count"></b> Google</span
+            ><span><b id="local-count"></b> Fallback</span></span
+          >
+          <i data-lucide="chevron-down"></i>
+        </summary>
+        <div class="usage-more">
+          <div><strong>Dispatch</strong><span id="dispatch-budget"></span></div>
+          <div>
+            <strong>Traffic refreshes</strong><span id="traffic-budget"></span>
+          </div>
+          <p id="usage-note"></p>
+        </div>
+      </details>
+      <div id="workspace">
+        <section class="mapbox">
+          <div id="map"></div>
+          <div class="maptools">
+            <button id="layers" aria-controls="options" aria-expanded="false">
+              <i data-lucide="layers"></i>Map layers<i
+                data-lucide="chevron-down"
+              ></i>
+            </button>
+            <div id="options" hidden></div>
+          </div>
+          <div class="controls">
+            <button id="center" title="Recenter">
+              <i data-lucide="locate-fixed"></i></button
+            ><button id="plus" title="Zoom in">
+              <i data-lucide="plus"></i></button
+            ><button id="minus" title="Zoom out">
+              <i data-lucide="minus"></i>
+            </button>
+          </div>
+          <div id="legend"></div>
+          <span id="coverage"></span
+          ><a
+            id="street-credit"
+            class="credit"
+            href="https://www.openstreetmap.org/copyright"
+            hidden
+            >Routes © OpenStreetMap contributors</a
+          >
+        </section>
+        <section class="panel">
+          <div id="panelHead">
+            <div class="row">
+              <h2>Live orders</h2>
+              <button id="all">
+                View all <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+            <div class="row search">
+              <label
+                ><i data-lucide="search"></i
+                ><input
+                  id="search"
+                  placeholder="Search orders"
+                  aria-label="Search"
+              /></label>
+              <button id="filter" title="Filter status">
+                <i data-lucide="sliders-horizontal"></i>
+              </button>
+            </div>
+            <div id="filters" hidden></div>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <section id="tracking" hidden>
+        <div class="arrival">
+          <div class="tripbar">
+            <a href="#overview" aria-label="Back to dashboard"
+              ><i data-lucide="arrow-left"></i
+            ></a>
+            <strong id="restaurant">Tomato Live</strong>
+            <button id="help"><i data-lucide="headphones"></i>Help</button>
+          </div>
+          <div class="food-art" aria-hidden="true">
+            <i data-lucide="pizza"></i><i data-lucide="cherry"></i>
+            <i data-lucide="cup-soda"></i><i data-lucide="croissant"></i>
+          </div>
+          <h1 id="phase" aria-live="polite">Finding your order…</h1>
+          <div id="arrival-time"></div>
+          <div id="estimate"></div>
+        </div>
+        <div class="mapbox">
+          <div id="route"></div>
+          <a
+            id="route-credit"
+            class="credit"
+            href="https://www.openstreetmap.org/copyright"
+            hidden
+            >Route © OpenStreetMap contributors</a
+          >
+          <button id="fit" aria-label="Fit route">
+            <i data-lucide="locate-fixed"></i>
+          </button>
+        </div>
+        <div id="detail" class="panel">
+          <div id="summary"></div>
+          <div id="support" tabindex="-1">
+            <h2>
+              <i data-lucide="sparkles"></i>Tomato AI
+              <small id="mode">Order support</small>
+            </h2>
+            <div id="messages" aria-live="polite"></div>
+            <div id="questions">
+              <button>Where is my order?</button
+              ><button>Why is it late?</button>
+            </div>
+            <form>
+              <input
+                required
+                maxlength="500"
+                placeholder="Ask about your order…"
+                aria-label="Question"
+              /><button aria-label="Send">
+                <i data-lucide="arrow-up"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

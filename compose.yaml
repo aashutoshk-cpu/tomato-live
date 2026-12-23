@@ -1,0 +1,41 @@
+x-service: &service
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://postgres:local@db/postgres
+    REDIS_URL: redis://redis:6379
+    HOST: 0.0.0.0
+    PORT: 3000
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: local
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 2s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  migrate:
+    <<: *service
+    command: node db.ts
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *service
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: &dependencies
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+  worker:
+    <<: *service
+    command: node worker.ts
+    depends_on: *dependencies
+volumes:
+  data:

@@ -1,0 +1,42 @@
+name: Backend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 15
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      DATABASE_URL: postgres://postgres:local@127.0.0.1/postgres
+      REDIS_URL: redis://127.0.0.1:6379
+      EVAL_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm run migrate
+      - run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          export PAYMENT_WEBHOOK_SECRET=$(openssl rand -hex 32)
+          node api.ts &
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3000/health
+          npm test
+      - name: Exercise isolated fleet replicas and shard recovery
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y redis-server postgresql
+          export PATH="$(pg_config --bindir):$PATH"
+          node load-runner.ts --integration
+          node load-runner.ts --faults
