@@ -40,3 +40,23 @@ jobs:
           export PATH="$(pg_config --bindir):$PATH"
           node load-runner.ts --integration
           node load-runner.ts --faults
+      - name: Verify the evaluator workload on a clean API and two workers
+        timeout-minutes: 6
+        env:
+          GOOGLE_MAPS_ENABLED: 'false'
+          GOOGLE_ROUTES_DAILY_LIMIT: '0'
+          PORT: '3101'
+          PGDATABASE: tomato_evaluator
+        run: |
+          export DATABASE_URL=postgres://postgres:local@127.0.0.1/tomato_evaluator
+          export REDIS_URL=redis://127.0.0.1:6379/1
+          export JWT_SECRET=$(openssl rand -hex 32)
+          export PAYMENT_WEBHOOK_SECRET=$(openssl rand -hex 32)
+          psql postgres://postgres:local@127.0.0.1/postgres -c 'CREATE DATABASE tomato_evaluator'
+          npm run migrate
+          node api.ts & api=$!
+          node worker.ts & first=$!
+          node worker.ts & second=$!
+          trap 'kill "$api" "$first" "$second" 2>/dev/null || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3101/health
+          npm run sim -- 300 120 --track
