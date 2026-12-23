@@ -1,3 +1,4 @@
+import { riderRoute } from "./dispatch-policy.ts";
 import { sessionEpoch } from "./fleet-sessions.ts";
 import { roster } from "./fleet.ts";
 import { riderOffers } from "./offer-reads.ts";
@@ -67,6 +68,8 @@ function check(
 app.setErrorHandler((e: any, q, r) => {
   const status = e.statusCode || (e.code === "23505" ? 409 : 500);
   if (status >= 500) console.error(e);
+  if (status === 429)
+    r.header("Retry-After", Math.ceil((60000 - (Date.now() % 60000)) / 1000));
   r.code(status).send({
     error: {
       code:
@@ -546,6 +549,21 @@ route(
     return { updated };
   },
 );
+route("riders/:id/route", null, rider, async (q) => {
+  const id = q.user.sub;
+  const { rows } = await pool.query(
+    `select o.id,o.restaurant_id,o.status,o.request,a.lat,a.lng
+    from offers f join orders o on o.id=f.order_id join actors a on a.id=o.restaurant_id
+    where f.rider_id=$1 and f.state='assigned' and o.status in ('READY','PICKED_UP')
+    order by (o.status='PICKED_UP') desc,f.created,o.id`,
+    [id],
+  );
+  return riderRoute(
+    rows,
+    await position(id),
+    process.env.BATCH_ROUTES !== "false",
+  );
+});
 route("riders/:id/offers", null, rider, async (q) => ({
   offers: await riderOffers(q.user.sub),
 }));

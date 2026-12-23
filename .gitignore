@@ -10,3 +10,5 @@ data/soak*.json.tmp
 *.log
 *.pem
 *.key
+
+/site/

@@ -1,14 +1,6 @@
 import { predict } from "./intent.ts";
 import { position, redis } from "./db.ts";
-function distance(a: any, b: any) {
-  const rad = Math.PI / 180;
-  const h =
-    Math.sin(((a.lat - b.lat) * rad) / 2) ** 2 +
-    Math.cos(a.lat * rad) *
-      Math.cos(b.lat * rad) *
-      Math.sin(((a.lng - b.lng) * rad) / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(Math.min(h, 1)));
-}
+import { distance } from "./dispatch-policy.ts";
 export async function snapshot(order: any, o: any) {
   const location = order.rider_id ? await position(order.rider_id) : null;
   const stale = !!order.rider_id && !location;

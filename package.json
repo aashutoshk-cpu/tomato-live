@@ -23,7 +23,7 @@
     "start": "node --env-file-if-exists=.env api.ts",
     "worker": "node --env-file-if-exists=.env worker.ts",
     "migrate": "node --env-file-if-exists=.env db.ts",
-    "test": "node --env-file-if-exists=.env --test test.ts support.test.ts google.test.ts load-config.test.ts redis-sample.test.ts soak.test.js",
+    "test": "node --env-file-if-exists=.env --test test.ts dispatch-policy.test.ts support.test.ts google.test.ts load-config.test.ts redis-sample.test.ts soak.test.js",
     "sim": "node --env-file-if-exists=.env sim.ts",
     "check": "tsc --noEmit",
     "city": "node --env-file=.env demo.ts"

@@ -1,6 +1,6 @@
 # Tomato Live
 
-A local dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. No hosted deployment is included.
+A dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. Start with [architecture](ARCHITECTURE.md), [deployment and evaluator checks](DEPLOYMENT.md) or the [AI usage log](AI_USAGE.md).
 
 ## Run locally
 
@@ -59,7 +59,18 @@ The simulator reports client timings in milliseconds. First offer is the interva
 
 ## Feature status and AI usage
 
-Implemented JWT ownership checks, validation, idempotent orders, payment verification, Redis GEO, a durable SQL dispatch queue, SSE, heuristic ETA, delay tools and per-minute limits. Refunds are recorded as intent only. The optional city simulator supports road routing. Shared-route batching, surge ranking and historical GPS storage are not implemented.
+Implemented JWT ownership checks, validation, idempotent orders, payment verification, Redis GEO, a durable SQL dispatch queue, SSE, heuristic ETA, delay tools and per-minute limits. Refunds are recorded as intent only. The optional city simulator supports road routing. The rider route endpoint combines compatible accepted orders, and the worker considers pickup demand when selecting offers. GPS history is not archived.
+
+| Area | Implementation and verification |
+| --- | --- |
+| M1–M2 | JWT ownership, schema validation, legal transitions and customer-scoped idempotency. See [integration tests](test.ts). |
+| M3–M4 | Atomic Redis location updates, a 60-second freshness check, a 5 km search, 30-second offers and unique active reservations. See [worker](worker.ts) and [schema](schema.sql). |
+| M5–M6 | Authenticated SSE, dynamic ETA and raw-byte signature verification with replay protection. See [gateway](gateway.ts) and [API](api.ts). |
+| M7 | The support handler invokes getOrderStatus, getDeliveryETA, getRiderLocation or classifyDelayReason on authorized data. See [support tests](support.test.ts). |
+| G1–G2 | The integration suite races dispatch and acceptance. The default simulator creates 200 orders with 100 moving riders. |
+| Bonus | GET /api/riders/:id/route returns a shared pickup and ordered drops for two compatible accepted orders. The worker changes candidate selection and retries under surge. Rate limits return HTTP 429 and Retry-After. See [policy tests](dispatch-policy.test.ts). |
+
+These are implementation claims. Only the organizers can certify live marks. The route planner does not force an assignment or disclose another customer's location to a customer.
 
 Support defaults to a small local naive Bayes intent classifier and deterministic tools. Configure LLM_URL with a full chat completions endpoint, LLM_MODEL and LLM_KEY for model-selected tools. The question goes to the provider. Order facts stay on the server. The response indicates model or local. Model selection was tested with a mock provider only.
 

@@ -234,6 +234,16 @@ test("payment, ownership, dispatch, timeout, contention, tracking and release", 
   assert.equal((await offers(r)).length, 2);
   assert.equal((await offers(b)).length, 0);
   for (const order of batch) await status(order, s, "CANCELLED", 403);
+  for (const f of await offers(r)) await accept(r, f);
+  const trip = await api("riders/" + r.id + "/route", r);
+  assert.equal(trip.batched, process.env.BATCH_ROUTES !== "false");
+  if (trip.batched)
+    assert.deepEqual(
+      trip.stops.map((s: any) => s.kind),
+      ["pickup", "dropoff", "dropoff"],
+    );
+  await api("riders/" + r.id + "/route", b, undefined, {}, 403);
+  await api("riders/" + r.id + "/route", c, undefined, {}, 403);
   for (const window of [minute, minute + 1])
     await redis.set("riders/:id/location:" + r.id + ":" + window, "60", {
       EX: 65,

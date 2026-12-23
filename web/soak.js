@@ -21,6 +21,10 @@ function comparison(d, current) {
   if (!b?.generators?.scheduled) return "";
   const before = summarize(b);
   const finished = d.status === "completed";
+  const closed = d.simulators === "closed";
+  const names = closed
+    ? ["Simulators running", "Simulators closed"]
+    : ["Before", "After"];
   const rates = (s, total) =>
     total ? ((100 * s) / total).toFixed(1) + "%" : "—";
   const columns = [b, d];
@@ -37,13 +41,13 @@ function comparison(d, current) {
     const n = z - a;
     return (n > 0 ? "+" : "") + ms(n);
   };
-  return `<div class="soakCompare"><h3>Before and after · ${finished ? "30 minutes per run" : "partial rerun"}</h3>
+  return `<div class="soakCompare"><h3>${closed ? "Simulator comparison" : "Before and after"} · ${finished ? "30 minutes per run" : "partial rerun"}</h3>
   <p>Overall p95 changed by ${delta(b.generators.scheduled.p95, d.generators.scheduled.p95)} and p99 by ${delta(b.generators.scheduled.p99, d.generators.scheduled.p99)}. Both runs share the host with five CPU workers. Background load varies.</p>
   <div class="soakScroll"><table aria-label="GPS contention comparison"><thead><tr><th>Run</th><th>GPS p95</th><th>GPS p99</th><th>Waves missing p95</th><th>Waves missing p99</th><th>CPU</th></tr></thead><tbody>
   ${[before, current]
     .map((s, i) => {
       const w = columns[i].generators.waveTrace.length;
-      return `<tr><th scope="row">${i ? "After" : "Before"}</th>${s.metrics.map((m) => `<td class="${m.ok ? "met" : "miss"}">${ms(m.value)}</td>`).join("")}${s.metrics.map((m) => `<td>${w - m.waves}/${w}</td>`).join("")}<td>${cpu(s.host)}</td></tr>`;
+      return `<tr><th scope="row">${names[i]}</th>${s.metrics.map((m) => `<td class="${m.ok ? "met" : "miss"}">${ms(m.value)}</td>`).join("")}${s.metrics.map((m) => `<td>${w - m.waves}/${w}</td>`).join("")}<td>${cpu(s.host)}</td></tr>`;
     })
     .join("")}</tbody></table></div>
   <p>In wave ${current.metrics[1].wave}, the p99 batch took ${ms(worst.socket)} to reach a socket after the generator started. The API measured ${ms(worst.server)} of server work, including ${ms(worst.redis)} waiting on Redis.</p>
@@ -174,7 +178,9 @@ let previous;
 async function refresh() {
   let delay = 5000;
   try {
-    const response = await fetch("/demo/soak", { cache: "no-store" });
+    const response = await fetch(panel.dataset.source || "/demo/soak", {
+      cache: "no-store",
+    });
     if (!response.ok) throw Error();
     const d = await response.json();
     if (d.status !== "running") delay = 30000;
@@ -194,7 +200,7 @@ async function refresh() {
       "Unable to refresh · Retrying";
     previous = null;
   } finally {
-    setTimeout(refresh, delay);
+    if (!panel.dataset.source) setTimeout(refresh, delay);
   }
 }
 refresh();

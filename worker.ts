@@ -1,3 +1,4 @@
+import { dispatchPolicy } from "./dispatch-policy.ts";
 import {
   transaction,
   boundedRedis,
@@ -10,7 +11,7 @@ export async function dispatch() {
   return transaction(async (db) => {
     const [order] = (
       await db.query(
-        `SELECT o.id,a.lng,a.lat FROM orders o JOIN actors a ON a.id=o.restaurant_id WHERE due<=now() AND status='READY' ORDER BY due LIMIT 1 FOR UPDATE OF o SKIP LOCKED`,
+        `SELECT o.id,o.restaurant_id,a.lng,a.lat FROM orders o JOIN actors a ON a.id=o.restaurant_id WHERE due<=now() AND status='READY' ORDER BY due LIMIT 1 FOR UPDATE OF o SKIP LOCKED`,
       )
     ).rows;
     if (!order) return false;
@@ -19,10 +20,22 @@ export async function dispatch() {
       "UPDATE offers SET state='expired' WHERE order_id=$1 AND state='pending' AND expires<=clock_timestamp()",
       args,
     );
-    // Start with the nearest 64. Widen to the complete radius if they are
-    // full, stale or previously attempted. Never truncate retry rotation.
+    // Stop the demand probe at three unreserved orders. In a surge search
+    // the full radius and spread equal-distance offers across free slots.
+    // Otherwise widen the shortlist only when the nearest 64 are exhausted.
+    const demand =
+      process.env.SURGE_DISPATCH === "false"
+        ? 0
+        : ((
+            await db.query(
+              `select id from orders o where restaurant_id=$1 and status='READY' and due is not null
+         and not exists (select from offers f where f.order_id=o.id and state='pending') limit 3`,
+              [order.restaurant_id],
+            )
+          ).rowCount ?? 0);
     const deadline = performance.now() + 500;
-    search: for (const bounded of [true, false]) {
+    let exhausted = false;
+    search: for (const bounded of demand >= 3 ? [false] : [true, false]) {
       const matches = await Promise.all(
         gpsStores.map((store) =>
           boundedRedis(
@@ -47,18 +60,24 @@ export async function dispatch() {
       const ranked = matches
         .flatMap((m) => m ?? [])
         .sort((a, b) => Number(a[1]) - Number(b[1]));
-      const nearby = (bounded ? ranked.slice(0, 64) : ranked).map(
-        (pair) => pair[0],
-      );
+      const shortlist = bounded ? ranked.slice(0, 64) : ranked;
+      const nearby = shortlist.map((pair) => pair[0]);
       // Try unattempted riders first, then rotate oldest attempts to the front.
       const partial = bounded && nearby.length === 64;
       const candidates = await db.query(
-        `SELECT a.id,a.capacity FROM unnest($1::uuid[]) WITH ORDINALITY n(id,rank)
+        `SELECT a.id,a.capacity FROM unnest($1::uuid[], $4::float8[]) WITH ORDINALITY n(id,km,rank)
  JOIN actors a USING(id)
  LEFT JOIN (SELECT rider_id,max(created) last FROM offers WHERE order_id=$2 GROUP BY rider_id) h ON h.rider_id=a.id
- WHERE (NOT $3::boolean OR h.last IS NULL) AND (SELECT count(*) FROM offers WHERE rider_id=a.id AND state IN ('pending','assigned'))<a.capacity
- ORDER BY h.last NULLS FIRST,n.rank`,
-        [nearby, order.id, partial],
+ CROSS JOIN LATERAL (SELECT count(*) used FROM offers WHERE rider_id=a.id AND state IN ('pending','assigned')) slots
+ WHERE (NOT $3::boolean OR h.last IS NULL) AND slots.used<a.capacity
+ ORDER BY h.last NULLS FIRST,n.km,CASE WHEN $5 THEN a.capacity-slots.used END DESC,n.rank`,
+        [
+          nearby,
+          order.id,
+          partial,
+          shortlist.map((p) => Number(p[1])),
+          demand >= 3,
+        ],
       );
       for (const rider of candidates.rows) {
         if (performance.now() >= deadline) break search;
@@ -79,11 +98,15 @@ export async function dispatch() {
           return true;
         }
       }
-      if (!partial) break;
+      if (!partial) {
+        exhausted = true;
+        break;
+      }
     }
+    const policy = dispatchPolicy(demand, 0, exhausted);
     await db.query(
-      "UPDATE orders SET due=clock_timestamp()+interval '1 second' WHERE id=$1",
-      args,
+      "UPDATE orders SET due=clock_timestamp()+$2::int*interval '1 millisecond' WHERE id=$1",
+      [order.id, policy.retryMs],
     );
     return true;
   });

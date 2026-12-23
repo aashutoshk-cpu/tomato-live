@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS orders(
  payment_id text unique, refund_requested boolean not null default false,
  changed timestamptz not null default now(), due timestamptz);
 CREATE INDEX IF NOT EXISTS queue ON orders(due) WHERE due IS NOT NULL;
+CREATE INDEX IF NOT EXISTS ready_restaurant ON orders(restaurant_id) WHERE status='READY' AND due IS NOT NULL;
 CREATE TABLE IF NOT EXISTS offers(
  id uuid primary key default gen_random_uuid(), order_id uuid references orders not null,
  rider_id uuid references actors not null, slot int not null check(slot>0),

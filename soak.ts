@@ -68,6 +68,9 @@ function save(status: string) {
     threads,
     cpuSamples,
     baseline,
+    simulators: process.argv.includes("--simulators-closed")
+      ? "closed"
+      : "unspecified",
     ...last,
   };
   writeFileSync(path + ".tmp", JSON.stringify(data) + "\n");
