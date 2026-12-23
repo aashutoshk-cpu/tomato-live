@@ -1,6 +1,6 @@
 # Tomato Live
 
-[Interactive Bengaluru dashboard](https://tomato-live-steel.vercel.app) · [Customer tracking](https://tomato-live-steel.vercel.app/#customer) · [GPS benchmarks](https://tomato-live-steel.vercel.app/benchmark#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md)
+[Interactive Bengaluru dashboard](https://tomato-live-steel.vercel.app) · [Customer tracking](https://tomato-live-steel.vercel.app/#customer) · [GPS benchmarks](https://tomato-live-steel.vercel.app/benchmark#soak) · [CI runs](https://github.com/aashutoshk-cpu/tomato-live/actions) · [Rubric review](REQUIREMENTS_REVIEW.md) · [City-scale roadmap](ARCHITECTURE.md#city-scale-roadmap)
 
 **[Live evaluator API](https://tomato-live-steel.vercel.app/docs)** · [Health](https://tomato-live-steel.vercel.app/health) · [OpenAPI JSON](https://tomato-live-steel.vercel.app/docs/json)
 

@@ -127,3 +127,15 @@ The batched simulator keeps at most 48 offer requests in flight on its existing 
 The worker checks for at least three unreserved READY orders from the same restaurant. Under this pressure it requests all candidates within 5 km immediately and favors more free capacity **only for equal distances and retry history**. Otherwise it starts with the closest 64. A complete search that runs out of eligible slots retries after 300 ms during a surge and after one second otherwise. Failed shard reads retain the slower retry. This bounded trigger is simpler than maintaining citywide cell statistics, but misses demand spread across independent restaurants. Set SURGE_DISPATCH=false to retain the shortlist policy.
 
 GET /api/riders/:id/route authenticates the rider and reads assigned orders in one SQL snapshot. Given two orders from one restaurant and a fresh position, it evaluates both drop orders, limits the estimated detour to five minutes and picks the shorter feasible sequence. Completed pickups are omitted. A mixed pickup state requires the rider to be within 100 m of the restaurant. Other cases return separate stops. The plan refreshes on every read, so it cannot reserve a third slot, and each order still requires an independent acceptance. This is advisory routing with geometric ETA estimates. It does not guarantee delivery windows or change order authorization. Set BATCH_ROUTES=false to disable grouping.
+
+## City-scale roadmap
+
+These are proposed experiments. The current hosted app runs in one region, and the public dashboard uses simulated travel times.
+
+| Next step | First implementation | Release check |
+| --- | --- | --- |
+| Multi-region dispatch | Assign each city to one owning region. Route orders, rider reservations and workers to that region. Block writes from the former owner before promoting a standby. | Replay concurrent accepts during a regional outage. Verify one assignment per order and no rider above capacity. |
+| Predictive traffic-aware routing | Compare time-of-day travel estimates with observed trip durations by road segment. Use the existing distance estimate when samples are sparse or stale. Keep external route calls within the daily budget. | Test on later trips excluded from training. Compare median and p95 absolute ETA error with the current baseline during peak and off-peak periods. |
+| Automated recovery | Start with a Redis outage drill. Preserve reservations in PostgreSQL, quarantine incomplete rider searches and rebuild live positions from fresh authenticated pings. Resume dispatch only after freshness and capacity checks pass. | Restart Redis and a worker during a burst. Measure time to resume dispatch and audit duplicate assignments, stale offers and lost orders. |
+
+Start with recovery drills in a disposable environment before introducing a second region. The [backend review](BACKEND_REVIEW.md) records existing reliability tests and the remaining latency limits.
