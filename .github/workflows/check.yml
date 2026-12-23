@@ -54,10 +54,9 @@ jobs:
           export PAYMENT_WEBHOOK_SECRET=$(openssl rand -hex 32)
           psql postgres://postgres:local@127.0.0.1/postgres -c 'CREATE DATABASE tomato_evaluator'
           npm run migrate
-          node api.ts & api=$!
+          EMBED_WORKER=true node api.ts & api=$!
           node worker.ts & first=$!
-          node worker.ts & second=$!
-          trap 'kill "$api" "$first" "$second" 2>/dev/null || true' EXIT
+          trap 'kill "$api" "$first" 2>/dev/null || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3101/health
           npm run sim -- 300 120 --track
           PUBLIC_API_ORIGIN=http://127.0.0.1:3101 node scripts/check-live.mjs

@@ -634,3 +634,9 @@ await app.listen({
 
 if (process.send && process.env.ISOLATED_LOAD === "1")
   process.send({ port: app.server.address()?.valueOf() });
+
+// Single-service hosting shares the existing database and Redis connections.
+if (process.env.EMBED_WORKER === "true") {
+  const { runWorker } = await import("./worker.ts");
+  await runWorker();
+}

@@ -112,8 +112,7 @@ export async function dispatch() {
     return true;
   });
 }
-if (import.meta.main) {
-  await connectStores();
+export async function runWorker() {
   for (const redis of gpsStores)
     setInterval(
       () =>
@@ -133,4 +132,9 @@ if (import.meta.main) {
       await sleep(500);
     }
   }
+}
+
+if (import.meta.main) {
+  await connectStores();
+  await runWorker();
 }
