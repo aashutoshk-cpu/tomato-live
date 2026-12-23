@@ -91,8 +91,11 @@ export async function transaction<T>(fn: (db: pg.PoolClient) => Promise<T>) {
     db.release();
   }
 }
-if (import.meta.main) {
+export async function migrate() {
   await pool.query(readFileSync("schema.sql", "utf8"));
+}
+if (import.meta.main) {
+  await migrate();
   await pool.end();
 }
 export async function position(id: string) {

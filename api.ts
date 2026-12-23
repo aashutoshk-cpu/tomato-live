@@ -12,6 +12,7 @@ import ui from "@fastify/swagger-ui";
 import { randomUUID, createHmac, timingSafeEqual } from "node:crypto";
 import {
   pool,
+  migrate,
   redis,
   connectStores,
   gpsStores,
@@ -48,7 +49,9 @@ await app.register(ui, { routePrefix: "/docs" });
 if (process.env.LOCAL_DEMO === "true") frontend(app);
 else app.get("/", (_, r) => r.redirect("/docs"));
 app.get("/health", async (_, reply) => {
-  await pool.query("select 1");
+  await pool.query(
+    "select 'actors'::regclass, 'orders'::regclass, 'offers'::regclass, 'summary'::regclass",
+  );
   const probes = await Promise.allSettled(
     gpsStores.map((store) => boundedRedis(store.ping())),
   );
@@ -623,6 +626,7 @@ route("admin/delays", null, ["admin"], async () => {
     (o) => o.delay_reason,
   );
 });
+if (process.env.EMBED_WORKER === "true") await migrate();
 await connectStores();
 if (!(profile && process.env.GPS_REPLICA === "1")) await startGateway(view);
 if (profile && process.env.GPS_REPLICA === "1")
