@@ -8,6 +8,8 @@ Use `https://tomato-live-steel.vercel.app` as the base URL. Vercel forwards API 
 
 The build computes 300 routes from the [Bengaluru street graph](data/README.md). Each rider repeats a three-order loop. The simulation and intent classifier run in the browser and never write to evaluator data. Order IDs are demo slots reused across loops. The local demo remains connected to Redis, Postgres and authenticated event streams. To exercise the actual hosted backend, use the API docs above.
 
+In Customer view, tap **Where is my order?** for instant local support. Claude can refine the answer using just a status and intent category. The browser adds the simulated ETA. **ETA?** always runs locally. Use **Rider on Google Maps** to open the current simulated position in a new tab. That snapshot stays fixed while the embedded OpenStreetMap view continues moving.
+
 A dispatch API and independent workers for the India AI Open backend exercise. The simulator signs mock payments, moves riders, accepts offers, and checks completed assignments. The optional local dashboard runs alongside the API. Start with [architecture](ARCHITECTURE.md), [deployment and evaluator checks](DEPLOYMENT.md) or the [AI usage log](AI_USAGE.md).
 
 ## Run locally

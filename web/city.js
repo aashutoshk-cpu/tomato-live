@@ -1,5 +1,6 @@
 // A read-only demo. Each rider follows three consecutive road journeys on a loop.
 import { predict } from "./intent.js";
+export { predict };
 const pair = ([lat, lng]) => ({ lat, lng });
 export function simulation(routes, epoch = Date.now()) {
   let base = epoch / 1000,

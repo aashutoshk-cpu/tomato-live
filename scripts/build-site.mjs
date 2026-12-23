@@ -1,4 +1,4 @@
-// Static Vercel bundle. Only these public assets cross the deployment boundary.
+// Vercel bundle with an explicit file allowlist.
 import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { stripTypeScriptTypes } from "node:module";
@@ -14,7 +14,21 @@ const api = process.env.PUBLIC_API_ORIGIN || "";
 if (api && !/^https:\/\/[a-z0-9.-]+$/i.test(api))
   throw Error("Use an HTTPS origin without credentials or a trailing slash");
 const rewrites = api
-  ? ["api/:path*", "health", "docs", "docs/:path*"].map((p) => ({
+  ? [
+      ...[
+        "orders",
+        "auth",
+        "admin",
+        "eval",
+        "riders",
+        "fleet",
+        "payments",
+        "support",
+      ].map((group) => "api/" + group + "/:path*"),
+      "health",
+      "docs",
+      "docs/:path*",
+    ].map((p) => ({
       source: "/" + p,
       destination: api + "/" + p,
     }))
@@ -95,9 +109,15 @@ await writeFile(
   dir + "/intent.js",
   stripTypeScriptTypes(await readFile("intent.ts", "utf8")),
 );
+await mkdir(dir + "/api", { recursive: true });
+await copyFile("server/demo-support.mjs", dir + "/api/demo-support.mjs");
 const dashboard = (await readFile("web/index.html", "utf8"))
   .replace('<html lang="en">', '<html lang="en" data-fleet>')
   .replace("</head>", '<link rel="stylesheet" href="/public.css"></head>')
+  .replace(
+    '<div id="route"></div>',
+    '<div id="route"></div><a id="google-trip" target="_blank" rel="noopener noreferrer" hidden>Google Maps ↗</a>',
+  )
   .replace("Load test</button>", "Benchmarks</button>")
   .replace(
     '<span class="avatar" title="Demo administrator">AD</span>',
@@ -111,7 +131,7 @@ const dashboard = (await readFile("web/index.html", "utf8"))
     '<section id="tracking"',
     `<footer class="fleet-foot"><div><strong>Dispatch queue</strong>
 <span><b data-stage="ACCEPTED"></b> preparing</span><span><b data-stage="READY"></b> ready</span><span><b data-stage="ASSIGNED"></b> to pickup</span></div>
-<div class="about">Simulated fleet · Street routes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · No live traffic</div>
+<div class="about"><a href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=12.9716%2C77.5946&amp;zoom=13" target="_blank" rel="noopener noreferrer">Bengaluru on Google Maps ↗</a> · Simulated fleet · Street routes from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · No live traffic</div>
 <div><a href="${repo}">GitHub ↗</a><a href="${repo}/blob/main/ARCHITECTURE.md">Architecture ↗</a>${api ? '<a href="/docs">API docs ↗</a>' : ""}</div></footer><section id="tracking"`,
   )
   .replace(

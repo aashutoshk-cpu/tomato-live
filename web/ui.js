@@ -771,6 +771,18 @@ function renderOrder(o, d) {
     CANCELLED: -1,
   }[d.status];
   const finished = stage === 3 || stage === -1;
+  if (hosted) {
+    const link = $("#google-trip");
+    const pos = d.location || o.dropoff;
+    link.hidden = !pos;
+    if (pos) {
+      link.href =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(xy(pos).join(","));
+      link.textContent =
+        (d.location ? "Rider" : "Drop-off") + " on Google Maps ↗";
+    }
+  }
   const eta = d.eta_minutes;
   const line =
     !finished && (googleMaps || d.routeSource === "osm") && d.road
@@ -929,10 +941,48 @@ async function ask(question) {
   msg(question, "mine");
   if (hosted) {
     const d = latest || o;
-    msg(
-      demo.support(question, d, d.location ? rname(d.location) : "Your rider"),
+    const local = demo.support(
+      question,
+      d,
+      d.location ? rname(d.location) : "Your rider",
     );
+    const reply = msg(local);
     $("#mode").textContent = "On-device AI · Demo";
+    if (question === "ETA?" || local.startsWith("I can help")) return;
+    const stageOf = (order) =>
+      order.status === "READY" && order.location ? "PICKUP" : order.status;
+    const stage = stageOf(d);
+    const params = new URLSearchParams({
+      stage,
+      topic: demo.predict(question),
+    });
+    try {
+      const res = await fetch("/api/demo-support?" + params, {
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!res.ok) return;
+      const { answer } = await res.json();
+      const now = latest || o;
+      if (
+        !answer ||
+        !reply.isConnected ||
+        selected?.id !== o.id ||
+        stageOf(now) !== stage ||
+        box.lastElementChild !== reply
+      )
+        return;
+      reply.textContent =
+        answer +
+        (now.eta_minutes
+          ? " About " +
+            now.eta_minutes +
+            " min remaining at the simulated pace."
+          : "");
+      $("#mode").textContent = "Claude · Demo";
+      box.scrollTop = box.scrollHeight;
+    } catch {
+      // Keep the instant local answer if offline or over budget.
+    }
     return;
   }
   const response = msg("Checking your order…");

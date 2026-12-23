@@ -6,7 +6,7 @@ Use an isolated evaluation project. Public actor creation and the organizer's mo
 
 Use [Vercel](https://tomato-live-steel.vercel.app) for the evaluator base URL. Check [health](https://tomato-live-steel.vercel.app/health) and [Swagger UI](https://tomato-live-steel.vercel.app/docs). The [Railway origin](https://tomato-live-production-7c02d469.up.railway.app/health) can be checked independently.
 
-The Hobby deployment uses one API replica with EMBED_WORKER=true, one Postgres service and one Redis service. Railway references supply the private connection URLs. The app uses PORT=3000, HOST=0.0.0.0, EVAL_ENABLED=true and LOCAL_DEMO=false. No map keys or external model credentials are configured. Avoid scaling the embedded worker separately unless switching hosting modes.
+The Hobby deployment uses one API replica with EMBED_WORKER=true, one Postgres service and one Redis service. Railway references supply the private connection URLs. The app uses PORT=3000, HOST=0.0.0.0, EVAL_ENABLED=true and LOCAL_DEMO=false. Railway has no map keys or external model credentials. Avoid scaling the embedded worker separately unless switching hosting modes.
 
 The service dashboard sets the Docker start command to `sh -c 'node db.ts && exec node api.ts'` and the HTTP health path to `/health`. Embedded mode also applies the idempotent schema before listening, so `node api.ts` suffices with the current code. Verify the deployed revision when publishing from a public GitHub URL. Check the service settings directly because this workspace did not apply the original railway.toml startup override.
 
@@ -21,6 +21,12 @@ Two synthetic smoke orders reached DELIVERED, one through each origin. Both chec
 ## Vercel entry point
 
 From a clean clone with dependencies installed, run `PUBLIC_API_ORIGIN=https://your-backend.example node scripts/build-site.mjs` then `npx vercel --cwd site --prod`. The build publishes a client-side fleet simulation at /, the most recent completed report at /benchmark, and rewrites for /api, /health and /docs. Without PUBLIC_API_ORIGIN only the simulation and report are available. Run `node scripts/check-city.mjs` after building to test the published fleet assets. Use Node 24 or newer. The public bundle excludes credentials, local simulator controls and city tokens. Submit only a URL that actually serves the API contract.
+
+### Optional demo support
+
+Set ANTHROPIC_API_KEY as a sensitive Vercel production environment variable and redeploy. Never prefix it for client use or copy environment files into site/. The Vercel function at /api/demo-support accepts five simulated stages and four intents. The UI sends neither typed text nor coordinates to Claude. Responses can be cached at the edge for a day. Each warm instance permits 20 upstream attempts across its lifetime. Cold starts and parallel instances have separate budgets. Set a provider spending limit for a hard ceiling. Without the key or on failure, local support still works. The authenticated Railway support endpoint is independent.
+
+Run `node --test server/demo-support.test.mjs` for offline checks. Google Maps links share a synthetic position with Google only when opened. The public map needs no Google credentials.
 
 ## Release checks
 
