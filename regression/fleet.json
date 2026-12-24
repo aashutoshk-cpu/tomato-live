@@ -1,0 +1,902 @@
+[
+  {
+    "rider": "r1",
+    "cycleSeconds": 7366,
+    "pickupSeconds": [
+      1770,
+      1333,
+      1181
+    ]
+  },
+  {
+    "rider": "r2",
+    "cycleSeconds": 7279,
+    "pickupSeconds": [
+      1169,
+      226,
+      2269
+    ]
+  },
+  {
+    "rider": "r3",
+    "cycleSeconds": 7509,
+    "pickupSeconds": [
+      959,
+      2666,
+      1395
+    ]
+  },
+  {
+    "rider": "r4",
+    "cycleSeconds": 6882,
+    "pickupSeconds": [
+      1243,
+      1376,
+      985
+    ]
+  },
+  {
+    "rider": "r5",
+    "cycleSeconds": 5915,
+    "pickupSeconds": [
+      1030,
+      1366,
+      821
+    ]
+  },
+  {
+    "rider": "r6",
+    "cycleSeconds": 5035,
+    "pickupSeconds": [
+      1380,
+      872,
+      1077
+    ]
+  },
+  {
+    "rider": "r7",
+    "cycleSeconds": 6260,
+    "pickupSeconds": [
+      1134,
+      1037,
+      1356
+    ]
+  },
+  {
+    "rider": "r8",
+    "cycleSeconds": 8135,
+    "pickupSeconds": [
+      1190,
+      2057,
+      1577
+    ]
+  },
+  {
+    "rider": "r9",
+    "cycleSeconds": 6927,
+    "pickupSeconds": [
+      1624,
+      1524,
+      936
+    ]
+  },
+  {
+    "rider": "r10",
+    "cycleSeconds": 9227,
+    "pickupSeconds": [
+      1817,
+      1533,
+      2639
+    ]
+  },
+  {
+    "rider": "r11",
+    "cycleSeconds": 5188,
+    "pickupSeconds": [
+      1474,
+      148,
+      872
+    ]
+  },
+  {
+    "rider": "r12",
+    "cycleSeconds": 6603,
+    "pickupSeconds": [
+      274,
+      1604,
+      1879
+    ]
+  },
+  {
+    "rider": "r13",
+    "cycleSeconds": 5784,
+    "pickupSeconds": [
+      259,
+      1849,
+      1233
+    ]
+  },
+  {
+    "rider": "r14",
+    "cycleSeconds": 4858,
+    "pickupSeconds": [
+      748,
+      638,
+      533
+    ]
+  },
+  {
+    "rider": "r15",
+    "cycleSeconds": 8989,
+    "pickupSeconds": [
+      1928,
+      910,
+      1975
+    ]
+  },
+  {
+    "rider": "r16",
+    "cycleSeconds": 7392,
+    "pickupSeconds": [
+      1958,
+      1482,
+      1217
+    ]
+  },
+  {
+    "rider": "r17",
+    "cycleSeconds": 5296,
+    "pickupSeconds": [
+      651,
+      1214,
+      744
+    ]
+  },
+  {
+    "rider": "r18",
+    "cycleSeconds": 6345,
+    "pickupSeconds": [
+      422,
+      1065,
+      1275
+    ]
+  },
+  {
+    "rider": "r19",
+    "cycleSeconds": 5400,
+    "pickupSeconds": [
+      971,
+      1185,
+      608
+    ]
+  },
+  {
+    "rider": "r20",
+    "cycleSeconds": 7651,
+    "pickupSeconds": [
+      1619,
+      1822,
+      618
+    ]
+  },
+  {
+    "rider": "r21",
+    "cycleSeconds": 4926,
+    "pickupSeconds": [
+      1153,
+      564,
+      1095
+    ]
+  },
+  {
+    "rider": "r22",
+    "cycleSeconds": 8251,
+    "pickupSeconds": [
+      802,
+      1172,
+      2524
+    ]
+  },
+  {
+    "rider": "r23",
+    "cycleSeconds": 6034,
+    "pickupSeconds": [
+      482,
+      494,
+      1285
+    ]
+  },
+  {
+    "rider": "r24",
+    "cycleSeconds": 6338,
+    "pickupSeconds": [
+      527,
+      2087,
+      1260
+    ]
+  },
+  {
+    "rider": "r25",
+    "cycleSeconds": 6034,
+    "pickupSeconds": [
+      677,
+      1445,
+      1028
+    ]
+  },
+  {
+    "rider": "r26",
+    "cycleSeconds": 6678,
+    "pickupSeconds": [
+      1118,
+      541,
+      1962
+    ]
+  },
+  {
+    "rider": "r27",
+    "cycleSeconds": 6758,
+    "pickupSeconds": [
+      582,
+      1473,
+      973
+    ]
+  },
+  {
+    "rider": "r28",
+    "cycleSeconds": 4710,
+    "pickupSeconds": [
+      209,
+      1096,
+      665
+    ]
+  },
+  {
+    "rider": "r29",
+    "cycleSeconds": 7588,
+    "pickupSeconds": [
+      1465,
+      1764,
+      1287
+    ]
+  },
+  {
+    "rider": "r30",
+    "cycleSeconds": 7822,
+    "pickupSeconds": [
+      1927,
+      1068,
+      1341
+    ]
+  },
+  {
+    "rider": "r31",
+    "cycleSeconds": 8267,
+    "pickupSeconds": [
+      1297,
+      1612,
+      2453
+    ]
+  },
+  {
+    "rider": "r32",
+    "cycleSeconds": 4907,
+    "pickupSeconds": [
+      901,
+      528,
+      701
+    ]
+  },
+  {
+    "rider": "r33",
+    "cycleSeconds": 6801,
+    "pickupSeconds": [
+      1074,
+      1241,
+      1458
+    ]
+  },
+  {
+    "rider": "r34",
+    "cycleSeconds": 4574,
+    "pickupSeconds": [
+      980,
+      831,
+      425
+    ]
+  },
+  {
+    "rider": "r35",
+    "cycleSeconds": 5541,
+    "pickupSeconds": [
+      1275,
+      1147,
+      902
+    ]
+  },
+  {
+    "rider": "r36",
+    "cycleSeconds": 9277,
+    "pickupSeconds": [
+      1883,
+      1610,
+      2101
+    ]
+  },
+  {
+    "rider": "r37",
+    "cycleSeconds": 7032,
+    "pickupSeconds": [
+      915,
+      1076,
+      1668
+    ]
+  },
+  {
+    "rider": "r38",
+    "cycleSeconds": 5008,
+    "pickupSeconds": [
+      256,
+      897,
+      968
+    ]
+  },
+  {
+    "rider": "r39",
+    "cycleSeconds": 7957,
+    "pickupSeconds": [
+      1026,
+      1837,
+      1554
+    ]
+  },
+  {
+    "rider": "r40",
+    "cycleSeconds": 6486,
+    "pickupSeconds": [
+      839,
+      1851,
+      1094
+    ]
+  },
+  {
+    "rider": "r41",
+    "cycleSeconds": 5540,
+    "pickupSeconds": [
+      1698,
+      358,
+      973
+    ]
+  },
+  {
+    "rider": "r42",
+    "cycleSeconds": 4625,
+    "pickupSeconds": [
+      882,
+      1205,
+      1086
+    ]
+  },
+  {
+    "rider": "r43",
+    "cycleSeconds": 6152,
+    "pickupSeconds": [
+      1179,
+      1224,
+      801
+    ]
+  },
+  {
+    "rider": "r44",
+    "cycleSeconds": 7463,
+    "pickupSeconds": [
+      1520,
+      1465,
+      1007
+    ]
+  },
+  {
+    "rider": "r45",
+    "cycleSeconds": 5672,
+    "pickupSeconds": [
+      1603,
+      1017,
+      575
+    ]
+  },
+  {
+    "rider": "r46",
+    "cycleSeconds": 6522,
+    "pickupSeconds": [
+      1398,
+      937,
+      1132
+    ]
+  },
+  {
+    "rider": "r47",
+    "cycleSeconds": 4942,
+    "pickupSeconds": [
+      817,
+      407,
+      1137
+    ]
+  },
+  {
+    "rider": "r48",
+    "cycleSeconds": 5155,
+    "pickupSeconds": [
+      347,
+      1210,
+      1064
+    ]
+  },
+  {
+    "rider": "r49",
+    "cycleSeconds": 4870,
+    "pickupSeconds": [
+      610,
+      1249,
+      683
+    ]
+  },
+  {
+    "rider": "r50",
+    "cycleSeconds": 5905,
+    "pickupSeconds": [
+      549,
+      785,
+      1257
+    ]
+  },
+  {
+    "rider": "r51",
+    "cycleSeconds": 7689,
+    "pickupSeconds": [
+      1661,
+      1119,
+      1777
+    ]
+  },
+  {
+    "rider": "r52",
+    "cycleSeconds": 7699,
+    "pickupSeconds": [
+      1016,
+      1187,
+      1515
+    ]
+  },
+  {
+    "rider": "r53",
+    "cycleSeconds": 7507,
+    "pickupSeconds": [
+      581,
+      1911,
+      1397
+    ]
+  },
+  {
+    "rider": "r54",
+    "cycleSeconds": 5110,
+    "pickupSeconds": [
+      1158,
+      689,
+      659
+    ]
+  },
+  {
+    "rider": "r55",
+    "cycleSeconds": 5057,
+    "pickupSeconds": [
+      1125,
+      856,
+      594
+    ]
+  },
+  {
+    "rider": "r56",
+    "cycleSeconds": 5017,
+    "pickupSeconds": [
+      1185,
+      811,
+      974
+    ]
+  },
+  {
+    "rider": "r57",
+    "cycleSeconds": 7617,
+    "pickupSeconds": [
+      681,
+      1870,
+      855
+    ]
+  },
+  {
+    "rider": "r58",
+    "cycleSeconds": 5235,
+    "pickupSeconds": [
+      272,
+      1103,
+      1099
+    ]
+  },
+  {
+    "rider": "r59",
+    "cycleSeconds": 6113,
+    "pickupSeconds": [
+      1139,
+      1069,
+      1040
+    ]
+  },
+  {
+    "rider": "r60",
+    "cycleSeconds": 6703,
+    "pickupSeconds": [
+      1554,
+      1561,
+      1041
+    ]
+  },
+  {
+    "rider": "r61",
+    "cycleSeconds": 5665,
+    "pickupSeconds": [
+      1134,
+      291,
+      1088
+    ]
+  },
+  {
+    "rider": "r62",
+    "cycleSeconds": 6168,
+    "pickupSeconds": [
+      600,
+      1297,
+      1644
+    ]
+  },
+  {
+    "rider": "r63",
+    "cycleSeconds": 4161,
+    "pickupSeconds": [
+      311,
+      891,
+      1059
+    ]
+  },
+  {
+    "rider": "r64",
+    "cycleSeconds": 7718,
+    "pickupSeconds": [
+      2004,
+      1658,
+      838
+    ]
+  },
+  {
+    "rider": "r65",
+    "cycleSeconds": 7364,
+    "pickupSeconds": [
+      1299,
+      1508,
+      579
+    ]
+  },
+  {
+    "rider": "r66",
+    "cycleSeconds": 7947,
+    "pickupSeconds": [
+      1581,
+      911,
+      1716
+    ]
+  },
+  {
+    "rider": "r67",
+    "cycleSeconds": 8759,
+    "pickupSeconds": [
+      1212,
+      2183,
+      1598
+    ]
+  },
+  {
+    "rider": "r68",
+    "cycleSeconds": 5405,
+    "pickupSeconds": [
+      616,
+      654,
+      1465
+    ]
+  },
+  {
+    "rider": "r69",
+    "cycleSeconds": 6656,
+    "pickupSeconds": [
+      1474,
+      1434,
+      1420
+    ]
+  },
+  {
+    "rider": "r70",
+    "cycleSeconds": 5634,
+    "pickupSeconds": [
+      1008,
+      1015,
+      1121
+    ]
+  },
+  {
+    "rider": "r71",
+    "cycleSeconds": 9309,
+    "pickupSeconds": [
+      2039,
+      1154,
+      2470
+    ]
+  },
+  {
+    "rider": "r72",
+    "cycleSeconds": 7441,
+    "pickupSeconds": [
+      1011,
+      358,
+      2248
+    ]
+  },
+  {
+    "rider": "r73",
+    "cycleSeconds": 6755,
+    "pickupSeconds": [
+      658,
+      1816,
+      1392
+    ]
+  },
+  {
+    "rider": "r74",
+    "cycleSeconds": 6657,
+    "pickupSeconds": [
+      1481,
+      975,
+      1232
+    ]
+  },
+  {
+    "rider": "r75",
+    "cycleSeconds": 4772,
+    "pickupSeconds": [
+      1060,
+      910,
+      516
+    ]
+  },
+  {
+    "rider": "r76",
+    "cycleSeconds": 5265,
+    "pickupSeconds": [
+      1421,
+      526,
+      803
+    ]
+  },
+  {
+    "rider": "r77",
+    "cycleSeconds": 5711,
+    "pickupSeconds": [
+      1391,
+      1126,
+      816
+    ]
+  },
+  {
+    "rider": "r78",
+    "cycleSeconds": 6892,
+    "pickupSeconds": [
+      1074,
+      2077,
+      675
+    ]
+  },
+  {
+    "rider": "r79",
+    "cycleSeconds": 6032,
+    "pickupSeconds": [
+      1373,
+      1020,
+      450
+    ]
+  },
+  {
+    "rider": "r80",
+    "cycleSeconds": 7766,
+    "pickupSeconds": [
+      1293,
+      1815,
+      989
+    ]
+  },
+  {
+    "rider": "r81",
+    "cycleSeconds": 5844,
+    "pickupSeconds": [
+      1676,
+      457,
+      72
+    ]
+  },
+  {
+    "rider": "r82",
+    "cycleSeconds": 4643,
+    "pickupSeconds": [
+      507,
+      561,
+      808
+    ]
+  },
+  {
+    "rider": "r83",
+    "cycleSeconds": 7124,
+    "pickupSeconds": [
+      842,
+      2444,
+      1126
+    ]
+  },
+  {
+    "rider": "r84",
+    "cycleSeconds": 6787,
+    "pickupSeconds": [
+      1136,
+      1332,
+      1197
+    ]
+  },
+  {
+    "rider": "r85",
+    "cycleSeconds": 6757,
+    "pickupSeconds": [
+      2149,
+      741,
+      696
+    ]
+  },
+  {
+    "rider": "r86",
+    "cycleSeconds": 8528,
+    "pickupSeconds": [
+      1872,
+      1186,
+      1477
+    ]
+  },
+  {
+    "rider": "r87",
+    "cycleSeconds": 5587,
+    "pickupSeconds": [
+      989,
+      436,
+      1867
+    ]
+  },
+  {
+    "rider": "r88",
+    "cycleSeconds": 5453,
+    "pickupSeconds": [
+      255,
+      439,
+      1854
+    ]
+  },
+  {
+    "rider": "r89",
+    "cycleSeconds": 6986,
+    "pickupSeconds": [
+      417,
+      1758,
+      935
+    ]
+  },
+  {
+    "rider": "r90",
+    "cycleSeconds": 6407,
+    "pickupSeconds": [
+      1440,
+      887,
+      1775
+    ]
+  },
+  {
+    "rider": "r91",
+    "cycleSeconds": 6329,
+    "pickupSeconds": [
+      1040,
+      1191,
+      1471
+    ]
+  },
+  {
+    "rider": "r92",
+    "cycleSeconds": 5922,
+    "pickupSeconds": [
+      407,
+      1033,
+      1632
+    ]
+  },
+  {
+    "rider": "r93",
+    "cycleSeconds": 9149,
+    "pickupSeconds": [
+      1135,
+      1861,
+      1883
+    ]
+  },
+  {
+    "rider": "r94",
+    "cycleSeconds": 6626,
+    "pickupSeconds": [
+      914,
+      765,
+      498
+    ]
+  },
+  {
+    "rider": "r95",
+    "cycleSeconds": 6754,
+    "pickupSeconds": [
+      1228,
+      1237,
+      1266
+    ]
+  },
+  {
+    "rider": "r96",
+    "cycleSeconds": 6124,
+    "pickupSeconds": [
+      1006,
+      554,
+      1847
+    ]
+  },
+  {
+    "rider": "r97",
+    "cycleSeconds": 5550,
+    "pickupSeconds": [
+      600,
+      1449,
+      1153
+    ]
+  },
+  {
+    "rider": "r98",
+    "cycleSeconds": 3685,
+    "pickupSeconds": [
+      390,
+      956,
+      347
+    ]
+  },
+  {
+    "rider": "r99",
+    "cycleSeconds": 6889,
+    "pickupSeconds": [
+      1102,
+      1529,
+      927
+    ]
+  },
+  {
+    "rider": "r100",
+    "cycleSeconds": 8448,
+    "pickupSeconds": [
+      1724,
+      1823,
+      1462
+    ]
+  }
+]
