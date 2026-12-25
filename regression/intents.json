@@ -1,0 +1,98 @@
+[
+  {
+    "q": "track my order",
+    "tool": "getOrderStatus",
+    "active": "Rider 012 has picked up your meal and is on the way. About 11 min remaining at the simulated pace.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "order update",
+    "tool": "getOrderStatus",
+    "active": "Rider 012 has picked up your meal and is on the way. About 11 min remaining at the simulated pace.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "is my meal ready",
+    "tool": "getOrderStatus",
+    "active": "I can help with this order’s status, rider, ETA or delays.",
+    "finished": "I can help with this order’s status, rider, ETA or delays."
+  },
+  {
+    "q": "what is the status",
+    "tool": "getOrderStatus",
+    "active": "Rider 012 has picked up your meal and is on the way. About 11 min remaining at the simulated pace.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "where is my rider",
+    "tool": "getRiderLocation",
+    "active": "Rider 012 has picked up your meal and is on the way. Follow the scooter on the map for the latest position.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "track my driver",
+    "tool": "getRiderLocation",
+    "active": "Rider 012 has picked up your meal and is on the way. Follow the scooter on the map for the latest position.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "courier location",
+    "tool": "getRiderLocation",
+    "active": "Rider 012 has picked up your meal and is on the way. Follow the scooter on the map for the latest position.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "delivery partner GPS",
+    "tool": "getRiderLocation",
+    "active": "Rider 012 has picked up your meal and is on the way. Follow the scooter on the map for the latest position.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "when will it arrive",
+    "tool": "getDeliveryETA",
+    "active": "About 11 min remaining at the simulated pace.",
+    "finished": "Your order has arrived."
+  },
+  {
+    "q": "minutes left",
+    "tool": "getDeliveryETA",
+    "active": "About 11 min remaining at the simulated pace.",
+    "finished": "Your order has arrived."
+  },
+  {
+    "q": "ETA?",
+    "tool": "getDeliveryETA",
+    "active": "About 11 min remaining at the simulated pace.",
+    "finished": "Your order has arrived."
+  },
+  {
+    "q": "how long until delivery",
+    "tool": "getDeliveryETA",
+    "active": "About 11 min remaining at the simulated pace.",
+    "finished": "Your order has arrived."
+  },
+  {
+    "q": "why is it slow",
+    "tool": "classifyDelayReason",
+    "active": "Rider 012 has picked up your meal and is on the way. This demo estimates travel from the route length and speed. It has no live traffic reports.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "why is my order delayed",
+    "tool": "classifyDelayReason",
+    "active": "Rider 012 has picked up your meal and is on the way. This demo estimates travel from the route length and speed. It has no live traffic reports.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "stuck waiting",
+    "tool": "classifyDelayReason",
+    "active": "Rider 012 has picked up your meal and is on the way. This demo estimates travel from the route length and speed. It has no live traffic reports.",
+    "finished": "Your order was delivered."
+  },
+  {
+    "q": "why is it late",
+    "tool": "classifyDelayReason",
+    "active": "Rider 012 has picked up your meal and is on the way. This demo estimates travel from the route length and speed. It has no live traffic reports.",
+    "finished": "Your order was delivered."
+  }
+]
