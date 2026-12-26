@@ -1,0 +1,34 @@
+[
+  {
+    "width": 320,
+    "fits": true,
+    "namedBack": true,
+    "inputLabel": "Question",
+    "stage": "Picked up",
+    "reduced": true
+  },
+  {
+    "width": 360,
+    "fits": true,
+    "namedBack": true,
+    "inputLabel": "Question",
+    "stage": "Picked up",
+    "reduced": true
+  },
+  {
+    "width": 390,
+    "fits": true,
+    "namedBack": true,
+    "inputLabel": "Question",
+    "stage": "Picked up",
+    "reduced": true
+  },
+  {
+    "width": 430,
+    "fits": true,
+    "namedBack": true,
+    "inputLabel": "Question",
+    "stage": "Picked up",
+    "reduced": true
+  }
+]
